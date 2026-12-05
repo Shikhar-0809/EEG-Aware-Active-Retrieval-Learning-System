@@ -1,0 +1,258 @@
+{
+ "quiz": {
+  "worst_case_per_op": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "Distinguishing between individual worst-case operation costs and total sequence costs",
+   "bloom_level": "analyse",
+   "question": "If a data structure operation has a high worst-case cost, why does it remain efficient to use in a long sequence of operations?",
+   "answer_key": "Expensive operations occur infrequently and are essentially paid for by the cheap operations that precede them, keeping the total sequence cost low.",
+   "required_elements": [
+    "expensive operations are infrequent",
+    "cheap operations pay for expensive ones",
+    "total sequence cost remains low"
+   ],
+   "acceptable_variants": [
+    "Because the expensive operations are offset by a larger number of cheap operations, the total cost for the entire sequence of operations remains efficient.",
+    "Expensive operations are enabled by prior cheap operations, ensuring the average cost per operation is bounded even if one operation is costly."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "The total cost of a sequence is bounded because infrequent expensive operations are balanced by a series of cheap ones."
+  },
+  "aggregate_method": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The aggregate method calculates amortised cost by dividing total sequence cost by operation count.",
+   "bloom_level": "apply",
+   "question": "If a sequence of 100 stack operations results in a total cost of 150, what is the amortised cost per operation using the aggregate method, and what does this value represent?",
+   "answer_key": "The amortised cost is 1.5. This represents the average cost per operation calculated by dividing the total cost of the sequence by the number of operations performed.",
+   "required_elements": [
+    "amortised cost is 1.5",
+    "total cost divided by number of operations"
+   ],
+   "acceptable_variants": [
+    "The cost is 1.5, which is the total sequence cost of 150 divided by the 100 operations.",
+    "It is 1.5, representing the average cost per operation over the entire sequence."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "The aggregate method determines amortised cost by dividing the total sequence cost by the number of operations."
+  },
+  "dynamic_array": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "the logic behind the amortised cost of a dynamic array",
+   "bloom_level": "analyse",
+   "question": "Why is the amortised cost of an append in a doubling array less than 3, even though a single append can be expensive?",
+   "answer_key": "Expensive copies happen only when the buffer is full, and their total cost over n appends remains less than 2n. Adding the cost of the initial writes yields a total less than 3n.",
+   "required_elements": [
+    "copies are amortised",
+    "total cost is less than 3n",
+    "initial writes plus copying"
+   ],
+   "acceptable_variants": [
+    "While some appends trigger expensive copying, the total number of items copied across n operations remains less than 2n, making the amortised cost of the combined writes and copies less than 3."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that the total cost of all copies plus the initial write operations remains bounded by 3n, which distributes to a constant cost per append."
+  },
+  "accounting_method": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The accounting method uses excess credit from charges to cover future expensive operations.",
+   "bloom_level": "apply",
+   "question": "In the accounting method for a growing array, why is it necessary that the stored credit never drops below zero?",
+   "answer_key": "If the credit remains non-negative, the total charges collected are guaranteed to be at least equal to the total real cost of all operations performed.",
+   "required_elements": [
+    "total charges collected",
+    "at least equal to total real cost"
+   ],
+   "acceptable_variants": [
+    "It ensures that the total fixed charges are always sufficient to cover the actual costs incurred by the expensive operations.",
+    "The balance acts as a guarantee that the system can always pay for operations, meaning total revenue covers total expenses."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that the non-negative credit ensures that the sum of all charges is at least the sum of all actual costs."
+  }
+ },
+ "explanation": {
+  "worst_case_per_op": {
+   "generable": true,
+   "reason": "",
+   "concept": "per-operation worst case versus total cost",
+   "concrete_instance": "A stack performs one push, another push, and then one multipop that removes two items. The worst-case cost of the multipop is two units. However, the total cost for these three operations is four units. The average cost per operation is four divided by three.",
+   "explanation": "A stack performs one push, another push, and then one multipop that removes two items. The worst-case cost of the multipop is two units. However, the total cost for these three operations is four units. The average cost per operation is four divided by three. Describing a data structure by the highest cost of one operation is often too pessimistic. One expensive operation requires many cheap operations before it. Amortised analysis fixes this by looking at the total cost of a sequence. It then divides that total by the number of operations. This provides the amortised cost per operation instead of just the worst-case cost.",
+   "new_terms_introduced": [],
+   "word_count": 126
+  },
+  "aggregate_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the aggregate method",
+   "concrete_instance": "A sequence of two pushes costs two units. One subsequent multipop removes those two items and costs two units. The total cost is four units. The number of operations is three. The amortised cost is four divided by three.",
+   "explanation": "A sequence of two pushes costs two units. One subsequent multipop removes those two items and costs two units. The total cost is four units. The number of operations is three. The amortised cost is four divided by three. The aggregate method determines the total cost of any sequence of operations. This total is called T(n). You then divide this total cost by the number of operations, n. This result provides the amortised cost per operation. This simple technique bounds the cost of the entire sequence. It avoids looking at the worst case of a single operation. Instead, it measures the average cost of all operations in the sequence. Each operation is treated as part of the total cost calculation.",
+   "new_terms_introduced": [],
+   "word_count": 139
+  },
+  "dynamic_array": {
+   "generable": true,
+   "reason": "",
+   "concept": "the doubling dynamic array",
+   "concrete_instance": "Starting with capacity one, appending eight items triggers resizing at one, two, and four items. This involves copying one, two, and four items respectively. Adding the eight individual writes to these seven copies results in fifteen total operations for eight appends.",
+   "explanation": "Starting with capacity one, appending eight items triggers resizing at one, two, and four items. This involves copying one, two, and four items respectively. Adding the eight individual writes to these seven copies results in fifteen total operations for eight appends. A dynamic array stores items in a fixed-size container called a buffer. When the buffer is full, the array creates a new, larger buffer. This new container is twice the size of the previous one. Every item from the old buffer is copied into the new space. A new item is then added to the remaining free slot. This process happens when the array runs out of storage space. The total number of copies remains low over a long sequence. This results in a low average cost for each append operation.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  },
+  "accounting_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the accounting method",
+   "concrete_instance": "Charge 3 for each append operation in a growing array. The first unit pays to write the new item. The remaining 2 units are stored as credit on that item. When the array reaches capacity and must resize, it contains enough stored credit to pay for copying existing items. No further charge is needed for the expensive copy process.",
+   "explanation": "Charge 3 for each append operation in a growing array. The first unit pays to write the new item. The remaining 2 units are stored as credit on that item. When the array reaches capacity and must resize, it contains enough stored credit to pay for copying existing items. No further charge is needed for the expensive copy process. The accounting method assigns a fixed charge to every operation. This charge often exceeds the actual cost of the immediate work. The excess money is saved as credit attached to items. Later, expensive operations spend this saved credit to cover their costs. This system is like paying a flat monthly fee for a service that includes occasional expensive repairs. The total charges are valid if the credit balance never drops below zero. In this way, the total cost of all operations stays at or below the sum of the fixed charges.",
+   "new_terms_introduced": [],
+   "word_count": 149
+  },
+  "potential_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the potential method",
+   "concrete_instance": "For a growing array with n items and capacity m, we use the potential function 2n - m. When n equals m, the actual cost is m plus 1. The potential drops from m to 2. The amortised cost is (m + 1) plus (2 - m), which equals 3.",
+   "explanation": "For a growing array with n items and capacity m, we use the potential function 2n - m. When n equals m, the actual cost is m plus 1. The potential drops from m to 2. The amortised cost is (m + 1) plus (2 - m), which equals 3. The potential method tracks the stored credit in the whole data structure. It defines a function that maps the structure state to a number. This value starts at 0 and never goes below 0. The amortised cost of an operation combines the actual cost with the change in potential. The drop in potential covers the high cost of expensive operations. This keeps the total charged amount consistent over many operations.",
+   "new_terms_introduced": [],
+   "word_count": 139
+  },
+  "growth_factor": {
+   "generable": true,
+   "reason": "",
+   "concept": "growing by a factor rather than a fixed amount",
+   "concrete_instance": "An array starts with 10 slots. It adds 10 more slots every time it fills up. The cost of copying items increases each time the array grows. If you instead double the capacity of the array, the cost per item stays constant.",
+   "explanation": "An array starts with 10 slots. It adds 10 more slots every time it fills up. The cost of copying items increases each time the array grows. If you instead double the capacity of the array, the cost per item stays constant. Growing by a factor means multiplying the total capacity by a specific number. This allows enough new space to pay for the cost of moving old items. Adding a fixed amount means increasing space by adding the same number of slots every time. This approach makes the total work grow much faster as the number of items increases. Using a factor ensures that the cost of moving items is spread out. Doubling the size makes sure that each copy is paid for by the appends that filled the newly added space.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  },
+  "amortised_vs_average": {
+   "generable": true,
+   "reason": "",
+   "concept": "amortised versus average-case cost",
+   "concrete_instance": "Suppose an algorithm has two possible runtimes. One event happens half the time and takes 10 units. Another event happens half the time and takes 2 units. The average cost is 6 units. Amortised analysis ignores this probability. It instead guarantees that 100 total operations never exceed a fixed total cost of 400 units, regardless of order.",
+   "explanation": "Suppose an algorithm has two possible runtimes. One event happens half the time and takes 10 units. Another event happens half the time and takes 2 units. The average cost is 6 units. Amortised analysis ignores this probability. It instead guarantees that 100 total operations never exceed a fixed total cost of 400 units, regardless of order. Average-case analysis relies on the chance of specific inputs. It predicts the likely time taken. Amortised analysis uses no probability. It provides a worst-case guarantee for the total cost of any sequence. This does not promise that every single operation is fast. It only ensures the total cost stays within set limits. The two methods measure cost in different ways.",
+   "new_terms_introduced": [],
+   "word_count": 133
+  }
+ },
+ "flashcard": {
+  "worst_case_per_op": {
+   "generable": true,
+   "reason": "",
+   "concept": "per-operation worst case versus total cost",
+   "front": "What does amortised analysis calculate by bounding the total cost of an operation sequence?",
+   "back": "It calculates the amortised cost per operation by dividing the total cost by the sequence length.",
+   "expected_recall_seconds": 6,
+   "difficulty": "easy"
+  },
+  "aggregate_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the aggregate method",
+   "front": "What is the formula for the amortised cost using the aggregate method?",
+   "back": "The amortised cost is the total cost T(n) of a sequence of n operations divided by n.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "dynamic_array": {
+   "generable": true,
+   "reason": "",
+   "concept": "the doubling dynamic array",
+   "front": "What happens when a dynamic array buffer becomes full?",
+   "back": "It allocates a new buffer twice as large and copies all existing items across.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "accounting_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the accounting method",
+   "front": "How much is charged per append in the accounting method for a growing array?",
+   "back": "The accounting method charges 3 for every append.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "potential_method": {
+   "generable": true,
+   "reason": "",
+   "concept": "the potential method",
+   "front": "How is the amortised cost of an operation calculated using the potential method?",
+   "back": "It is the actual cost plus the change in the potential function value.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "growth_factor": {
+   "generable": true,
+   "reason": "",
+   "concept": "growing by a factor rather than a fixed amount",
+   "front": "Why must a dynamic array grow by a factor instead of a fixed amount?",
+   "back": "Otherwise the amortised cost of an append grows with n instead of staying constant.",
+   "expected_recall_seconds": 8,
+   "difficulty": "easy"
+  },
+  "amortised_vs_average": {
+   "generable": true,
+   "reason": "",
+   "concept": "amortised versus average-case cost",
+   "front": "Does amortised analysis depend on input probability distributions?",
+   "back": "No, it is a worst-case guarantee for any sequence of operations.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  }
+ },
+ "break": {
+  "worst_case_per_op": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "Amortised analysis bounds the total cost of any sequence of operations and divides by the length of the sequence.",
+   "rest_instruction": "Sitting quietly, looking out of a window, or walking allows for a period without new information intake. No phone, messages, reading, or video are used during this time.",
+   "suggested_seconds": 180
+  },
+  "aggregate_method": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "dynamic_array": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "accounting_method": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "The accounting method assigns each operation a fixed charge that covers both current costs and future expenses.",
+   "rest_instruction": "Remaining still, sitting quietly, or walking allows for a period without new information. Avoiding screens, messages, and reading materials provides a period of inactivity.",
+   "suggested_seconds": 180
+  },
+  "potential_method": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "The potential method defines a potential function Φ that maps each state of the data structure to a number, with Φ starting at 0 and never going below 0.",
+   "rest_instruction": "Sitting quietly, looking out of a window, or walking for three minutes allows for separation from the current information without consuming new material.",
+   "suggested_seconds": 180
+  },
+  "growth_factor": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "The guarantee depends on growing the buffer by a factor, not by a fixed amount.",
+   "rest_instruction": "Resting without digital devices, reading, or media allows time for the information to settle. Sitting quietly or walking provides a period of inactivity.",
+   "suggested_seconds": 180
+  },
+  "amortised_vs_average": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "Amortised analysis involves no probability at all and is a worst-case guarantee on the total cost of every possible sequence of operations.",
+   "rest_instruction": "Sitting quietly or walking without reading, viewing digital content, or sending messages allows for the processing of this information.",
+   "suggested_seconds": 180
+  }
+ }
+}

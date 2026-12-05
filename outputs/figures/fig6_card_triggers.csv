@@ -1,0 +1,7 @@
+length,condition,eeg_state,eeg_lapse,behaviour,timer,random_schedule
+real length,adaptive,0.43,0.14,0.0,0.14,0.0
+real length,random,0.0,0.0,0.0,0.0,0.71
+real length,control,0.0,0.0,0.0,0.0,0.0
+looped to 15 min (timing test),adaptive,3.57,0.43,0.29,1.0,0.0
+looped to 15 min (timing test),random,0.0,0.0,0.0,0.0,5.29
+looped to 15 min (timing test),control,0.0,0.0,0.0,0.0,0.0

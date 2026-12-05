@@ -1,0 +1,13 @@
+recording,label,epochs,accepted,median_p2p_uv,accepted_pct
+eyes_closed.csv,Eyes closed (rest) #1,62,33,227.1718072130101,53.2
+eyes_closed2.csv,Eyes closed (rest) #2,64,53,50.99534384570373,82.8
+eyes_open.csv,Reading baseline (eyes open) #1,75,65,80.53810916073921,86.7
+eyes_open2.csv,Reading baseline (eyes open) #2,66,64,65.42352736593422,97.0
+reading_task.csv,Reading,51,42,141.90696749031684,82.4
+reading_task2.csv,Reading,53,53,39.63736129345032,100.0
+retrieval_task.csv,Retrieval,70,65,103.82754867606394,92.9
+retrieval_task2.csv,Retrieval,71,59,112.04223847360731,83.1
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,146,95,175.7501720107087,65.1
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,89,77,114.26646994103315,86.5
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,73,70,83.55788053646236,95.9
+eeg_recording.csv,Unknown task (excluded),63,63,79.74813136476993,100.0

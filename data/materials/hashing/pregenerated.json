@@ -1,0 +1,309 @@
+{
+ "quiz": {
+  "direct_addressing": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The limitation of direct addressing for large key spaces.",
+   "bloom_level": "analyse",
+   "question": "Why is it impractical to implement a direct addressing system for a set of usernames up to 20 characters long?",
+   "answer_key": "The number of possible usernames exceeds the computer's memory capacity. It is impossible to construct an array with a slot for every possible key combination.",
+   "required_elements": [
+    "possible keys exceed available memory",
+    "cannot build an array with that many slots"
+   ],
+   "acceptable_variants": [
+    "The range of potential username values is too vast to fit within computer memory, making the allocation of a unique array slot for every possible key physically impossible."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "Direct addressing fails when the potential range of keys is too large to represent as an array in computer memory."
+  },
+  "hash_function": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The requirement that a hash function must be deterministic.",
+   "bloom_level": "analyse",
+   "question": "If a hash function used for a data system occasionally changed how it mapped keys to slots, why would this hinder the system's ability to function?",
+   "answer_key": "The system would lose the ability to locate previously stored records. Because the function is not deterministic, the same key would map to different slots, making stored data inaccessible.",
+   "required_elements": [
+    "inability to locate stored records",
+    "the same key maps to different slots"
+   ],
+   "acceptable_variants": [
+    "Records could not be found because the same key would return different slot numbers over time.",
+    "Data retrieval would fail because the hash function would no longer consistently point to the slot containing the required record."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "A hash function must be deterministic to ensure that the same key always maps to the same slot for successful retrieval."
+  },
+  "collision": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "why collisions occur in hash tables",
+   "bloom_level": "analyse",
+   "question": "If a hash table has 100 slots and you attempt to store 101 distinct keys, why is a collision guaranteed to occur?",
+   "answer_key": "By the pigeonhole principle, if there are more keys than available slots, at least two keys must be assigned to the same slot, resulting in a collision.",
+   "required_elements": [
+    "pigeonhole principle",
+    "more keys than slots"
+   ],
+   "acceptable_variants": [
+    "Because there are more keys than slots, the pigeonhole principle dictates that at least two keys will map to the same slot.",
+    "The pigeonhole principle states that when the number of items exceeds the number of containers, at least one container must hold more than one item."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "Collisions are guaranteed by the pigeonhole principle when the number of keys exceeds the number of available slots."
+  },
+  "separate_chaining": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "the search mechanism in separate chaining",
+   "bloom_level": "analyse",
+   "question": "In a hash table using separate chaining, how does the process of searching for a key determine that a requested key is absent from the table?",
+   "answer_key": "The search process walks along the entire list associated with the key's hash slot. If the list is empty or the search reaches the end of the list without finding the key, it concludes the key is absent.",
+   "required_elements": [
+    "walks the specific list",
+    "reaches the end of the list"
+   ],
+   "acceptable_variants": [
+    "The search examines every record in the designated chain. It determines the key is missing when the end of that specific list is reached without a match.",
+    "By checking all entries in the computed slot's list, the system confirms absence if it hits the end of the chain without finding a matching key."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "Searching in separate chaining involves traversing the entire linked list at a specific slot until a match is found or the list terminates."
+  },
+  "linear_probing": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "linear probing primary clustering effect",
+   "bloom_level": "analyse",
+   "question": "If a hash table uses linear probing and several keys hash to the same sequence of consecutive slots, how does this affect the performance of future insertions that hash into that same region?",
+   "answer_key": "New keys must traverse the entire run of occupied slots to reach the first empty position. This lengthens the existing run, further increasing search and insertion times for that region.",
+   "required_elements": [
+    "traverse to the end of the run",
+    "lengthens the run",
+    "makes future operations slower"
+   ],
+   "acceptable_variants": [
+    "Any key hashing into the run must scan to its end, adding to the run's length and increasing the time required for subsequent lookups and insertions."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "Primary clustering causes new keys to extend existing occupied sequences, which increases the number of slots that future searches and insertions must traverse."
+  },
+  "load_factor": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The relationship between load factor and probe counts in open addressing",
+   "bloom_level": "analyse",
+   "question": "Why does a hash table using open addressing require more probes to find an empty slot or a specific key as the load factor increases toward 1.0?",
+   "answer_key": "As the table fills, occupied slots form longer runs, which forces keys to probe through more occupied positions before locating an empty slot or their target record.",
+   "required_elements": [
+    "occupied slots form longer runs",
+    "must probe through more slots"
+   ],
+   "acceptable_variants": [
+    "Higher load factors create longer clusters of occupied slots, which increases the number of positions that must be checked during each search or insertion."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that higher load factors increase the length of occupied runs, which directly forces more probe attempts during table operations."
+  },
+  "rehashing": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "why rehashing is necessary during a resize",
+   "bloom_level": "analyse",
+   "question": "When a hash table doubles its capacity from m to 2m, why must every existing key be reinserted into the new array rather than simply being copied to its current index?",
+   "answer_key": "Because each key's specific slot assignment depends on the table size m, changing the size shifts the target index for the keys, requiring new calculations to place them correctly.",
+   "required_elements": [
+    "slot assignment depends on m",
+    "changing size shifts index"
+   ],
+   "acceptable_variants": [
+    "Since the mapping of a key depends on the number of slots m, changing the size means keys no longer belong in their original array positions.",
+    "A key's location is calculated based on the table size; when that size changes, the previous index is no longer valid."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that key-to-slot mapping is dependent on the total number of slots, meaning the position changes whenever the table size is adjusted."
+  }
+ },
+ "explanation": {
+  "direct_addressing": {
+   "generable": true,
+   "reason": "",
+   "concept": "direct addressing",
+   "concrete_instance": "Imagine ten students with roll numbers from zero to nine. You create an array with ten slots. You place the record for student five in slot five. You find student five by looking directly at slot five.",
+   "explanation": "Imagine ten students with roll numbers from zero to nine. You create an array with ten slots. You place the record for student five in slot five. You find student five by looking directly at slot five. This is the simplest way to store information. You assign each unique key to a matching numbered slot in an array. A key is just a number like a roll number. You place the record in the slot with that matching number. You then access the record by looking at that slot. This makes finding, adding, or removing records very fast. It works best when the range of possible keys is small. You need enough memory to hold every potential key. If the number of possible keys is too high, this method fails.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  },
+  "hash_function": {
+   "generable": true,
+   "reason": "",
+   "concept": "hash function",
+   "concrete_instance": "The division method uses a formula h(k) = k mod m. For an array of size 10, the key 47 maps to slot 7 because 47 divided by 10 leaves a remainder of 7.",
+   "explanation": "The division method uses a formula h(k) = k mod m. For an array of size 10, the key 47 maps to slot 7 because 47 divided by 10 leaves a remainder of 7. A hash function is a mathematical tool that converts any key into a specific array slot number. This process allows a program to store records in a small array while keeping lookup speeds very fast. The function must be deterministic, meaning the same key always produces the same slot. It should also spread keys evenly across the array slots to avoid clustering. This prevents multiple records from landing in the same place. A good function ensures that the storage space remains efficient and access to any record remains quick.",
+   "new_terms_introduced": [],
+   "word_count": 140
+  },
+  "collision": {
+   "generable": true,
+   "reason": "",
+   "concept": "collisions",
+   "concrete_instance": "Using a hash function that divides a number by 10, both 15 and 25 result in a remainder of 5. Both keys are sent to slot 5.",
+   "explanation": "Using a hash function that divides a number by 10, both 15 and 25 result in a remainder of 5. Both keys are sent to slot 5. A hash table uses a function to map many different keys to a smaller number of slots. Because there are more possible keys than available slots, multiple keys will eventually map to the same slot. This event is known as a collision. Collisions occur because the number of keys exceeds the space available. They are a guaranteed feature of hash tables rather than an error. When two keys are directed to the same slot, they collide. This happens even when a hash function works properly. A system must manage these occurrences when a slot is already filled.",
+   "new_terms_introduced": [],
+   "word_count": 139
+  },
+  "separate_chaining": {
+   "generable": true,
+   "reason": "",
+   "concept": "separate chaining",
+   "concrete_instance": "If you insert 15, 25, and 35 into a table with 10 slots, all three records go into a single list at slot 5. To search for 35, you go to slot 5 and check the three records in that list.",
+   "explanation": "If you insert 15, 25, and 35 into a table with 10 slots, all three records go into a single list at slot 5. To search for 35, you go to slot 5 and check the three records in that list. Separate chaining is a method to handle collisions when multiple keys land in the same slot. Instead of one slot holding a single record, it holds a list of all records assigned to that slot. This is like having a single file drawer that holds multiple folders for items mapped to the same index. To insert a key, you find the correct slot and add the record to the front of its list. To search, you walk along the list in the designated slot. This ensures that no record is lost when multiple keys share a slot.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  },
+  "linear_probing": {
+   "generable": true,
+   "reason": "",
+   "concept": "open addressing with linear probing",
+   "concrete_instance": "With a table of 10 slots, insert 15 into slot 5. Then insert 25. Since slot 5 is full, place 25 in slot 6. To insert 35, check slots 5 and 6, then place it in slot 7. To search for 35, check slots 5, 6, and 7 in order until found.",
+   "explanation": "With a table of 10 slots, insert 15 into slot 5. Then insert 25. Since slot 5 is full, place 25 in slot 6. To insert 35, check slots 5 and 6, then place it in slot 7. To search for 35, check slots 5, 6, and 7 in order until found. Open addressing stores every data record directly in the array slots. It keeps only one record per slot. When a slot is full, the method tries other slots in a set order. This order is the probe sequence. Linear probing is a simple sequence. It tries the calculated slot, then the next slot, and so on. It wraps around from the end of the array to the start. A search stops at an empty slot. An empty slot means the key was never stored.",
+   "new_terms_introduced": [],
+   "word_count": 149
+  },
+  "load_factor": {
+   "generable": true,
+   "reason": "",
+   "concept": "load factor",
+   "concrete_instance": "A hash table has ten slots total. It currently stores five records. The load factor is five divided by ten, which equals 0.5.",
+   "explanation": "A hash table has ten slots total. It currently stores five records. The load factor is five divided by ten, which equals 0.5. The load factor is a specific ratio. It is calculated by dividing the number of stored records by the total number of slots. This value describes how full the table is. A low load factor means the table has plenty of empty space. A high load factor means most slots are already taken. This number is used to predict performance. When the table becomes too full, it must be made larger to keep operations efficient.",
+   "new_terms_introduced": [],
+   "word_count": 109
+  },
+  "rehashing": {
+   "generable": true,
+   "reason": "",
+   "concept": "resizing and rehashing",
+   "concrete_instance": "Suppose a table has ten slots and contains key 33 in slot 3. When the table grows to twenty slots, the system must calculate a new position. Key 33 moves to slot 13 instead of staying in its original position.",
+   "explanation": "Suppose a table has ten slots and contains key 33 in slot 3. When the table grows to twenty slots, the system must calculate a new position. Key 33 moves to slot 13 instead of staying in its original position. A hash table measures its fullness with a load factor. This value is the count of records divided by the total number of slots. When this factor gets too high, the table grows to keep performance fast. The table creates a new, larger array to hold more items. Then, it places every existing record into the new array one by one. This process of moving all records to new positions is called rehashing. Each item must move because its assigned slot depends on the total size of the array.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  }
+ },
+ "flashcard": {
+  "direct_addressing": {
+   "generable": true,
+   "reason": "",
+   "concept": "direct addressing",
+   "front": "How many array accesses does direct addressing require to find a record?",
+   "back": "Exactly one array access.",
+   "expected_recall_seconds": 3,
+   "difficulty": "easy"
+  },
+  "hash_function": {
+   "generable": true,
+   "reason": "",
+   "concept": "hash function",
+   "front": "What are the two properties of a useful hash function?",
+   "back": "It must be deterministic and spread keys evenly across the slots.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "collision": {
+   "generable": true,
+   "reason": "",
+   "concept": "collisions",
+   "front": "What occurs when two distinct keys map to the same hash table slot?",
+   "back": "This event is called a collision.",
+   "expected_recall_seconds": 3,
+   "difficulty": "easy"
+  },
+  "separate_chaining": {
+   "generable": true,
+   "reason": "",
+   "concept": "separate chaining",
+   "front": "Where is a new record added in a separate chaining list?",
+   "back": "To the front of the list in that slot.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "linear_probing": {
+   "generable": true,
+   "reason": "",
+   "concept": "open addressing with linear probing",
+   "front": "What does a search for a key in linear probing terminate upon finding?",
+   "back": "An empty slot.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "load_factor": {
+   "generable": true,
+   "reason": "",
+   "concept": "load factor",
+   "front": "How is the load factor of a hash table mathematically defined?",
+   "back": "It is the number of stored records divided by the number of slots.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "rehashing": {
+   "generable": true,
+   "reason": "",
+   "concept": "resizing and rehashing",
+   "front": "What happens when a hash table's load factor exceeds a set threshold?",
+   "back": "It allocates a larger array and reinserts every record.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  }
+ },
+ "break": {
+  "direct_addressing": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "hash_function": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "A hash function is a function h that takes any key and returns a slot number between 0 and m − 1, where m is the size of the array.",
+   "rest_instruction": "Sitting quietly or looking out of a window allows for a break from incoming information. Avoiding screens and reading materials keeps the current state of knowledge static.",
+   "suggested_seconds": 180
+  },
+  "collision": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "A hash table needs a rule for what to do when a key's slot is already occupied.",
+   "rest_instruction": "Resting without phones, screens, or reading allows for the passage of time without taking in new information. Sitting quietly or walking is suitable for this period.",
+   "suggested_seconds": 180
+  },
+  "separate_chaining": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "linear_probing": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "load_factor": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When you return, continue from the section you were reading.",
+   "rest_instruction": "Rest for a few minutes without taking in anything new - no phone, messages or reading - so that what you just read is not overwritten.",
+   "suggested_seconds": 180
+  },
+  "rehashing": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "Every record must be reinserted during rehashing because each key's slot depends on the table size.",
+   "rest_instruction": "Sitting quietly or walking without phone use, messaging, or reading allows the information to remain unencumbered by new input. This time provides an interval before continuing.",
+   "suggested_seconds": 180
+  }
+ }
+}

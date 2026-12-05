@@ -1,0 +1,5 @@
+set,recording,role,epochs,minutes,signal_lost_pct,signal_lost_onsets_per_min,eyes_closed_pct,eyes_closed_onsets_per_min,movement_pct,movement_onsets_per_min,blink_rate_pct,blink_rate_onsets_per_min,no_lapse_pct
+tuning,eyes_closed.csv,baseline_closed,62,2.07,0.0,0.0,19.4,0.97,9.7,0.48,0.0,0.0,71.0
+tuning,eyes_open.csv,baseline_open,75,2.5,0.0,0.0,0.0,0.0,0.0,0.0,6.7,0.4,93.3
+tuning,reading_task.csv,task,51,1.7,0.0,0.0,0.0,0.0,0.0,0.0,17.6,0.59,82.4
+tuning,retrieval_task.csv,task,70,2.33,0.0,0.0,2.9,0.43,0.0,0.0,0.0,0.0,97.1

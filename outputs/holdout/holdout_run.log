@@ -1,0 +1,66 @@
+Decision window 30 s, majority 0.6, dwell 30 s
+Extracting features ...
+
+Recording quality (artifact threshold 150 uV p2p):
+                                                  recording                           label  epochs  accepted  median_p2p_uv  accepted_pct
+                                           eyes_closed2.csv           Eyes closed (rest) #2      64        53      50.995344          82.8
+                                             eyes_open2.csv Reading baseline (eyes open) #2      66        64      65.423527          97.0
+                                          reading_task2.csv                         Reading      53        53      39.637361         100.0
+                                        retrieval_task2.csv                       Retrieval      71        59     112.042238          83.1
+          cognitive_tasks/easy_learning/easy_learning_1.csv                   Easy learning     146        95     175.750172          65.1
+cognitive_tasks/difficult_learning/difficult_learning_1.csv              Difficult learning      89        77     114.266470          86.5
+          cognitive_tasks/disengagement/disengagement_1.csv                   Disengagement      73        70      83.557881          95.9
+
+Baseline (reference phase easy_reading: eyes_open2.csv):
+  TAR: mean 1.266  sd 0.667  (n=64)
+  TBR: mean 2.477  sd 2.443  (n=64)
+  ABR: mean 1.897  sd 0.787  (n=64)
+  ENG: mean 0.278  sd 0.098  (n=64)
+
+Confirmed state, % of clean epochs per task condition:
+ confirmed_state        DISENGAGED  OPTIMAL  OVERLOAD  UNKNOWN
+label                                                        
+Difficult learning            0.0     57.1      14.3     28.6
+Disengagement                 0.0     44.3      30.0     25.7
+Easy learning                 0.0     89.5       0.0     10.5
+Eyes closed (rest) #2        52.8      0.0       0.0     47.2
+Reading                       0.0     58.5      15.1     26.4
+Retrieval                     0.0     64.4       0.0     35.6
+
+Raw candidate per clean epoch (before hysteresis):
+ candidate_state        DISENGAGED  INDETERMINATE  OPTIMAL  OVERLOAD
+label                                                              
+Difficult learning              5              9       34        29
+Disengagement                   5             10       26        29
+Easy learning                   0              4       78        13
+Eyes closed (rest) #2          30              6       16         1
+Reading                         4              6       28        15
+Retrieval                       2              9       33        15
+
+OVERLOAD candidate by kept-segment amplitude (flat = OVERLOAD is not just signal size):
+                             amplitude_quartile p2p_uv_range  epochs  overload_candidate_pct
+                                 Q1 (smallest)        18-34     102                   25.50
+                                            Q2        34-50     102                   29.40
+                                            Q3        50-72     101                   23.80
+                                  Q4 (largest)       72-168     102                   21.60
+   Spearman(p2p whole epoch, TAR) [old figure]                  407                    0.26
+              Spearman(p2p kept segments, TAR)                  407                    0.46
+Spearman(p2p kept segments, TAR as classified)                  407                   -0.15
+
+OVERLOAD vs DISENGAGED separability (Difficult vs Disengagement recordings):
+ feature  difficult_median  disengagement_median  n_difficult  n_disengagement  mann_whitney_p  rank_biserial
+    tar            1.9699                1.7860           77               70          0.3967        -0.0813
+    tbr            1.5631                1.5606           77               70          0.9799         0.0026
+    abr            0.8081                0.9381           77               70          0.1231         0.1477
+    eng            0.4240                0.3806           77               70          0.6542        -0.0430
+
+Stability:
+                                                   recording                 label  task_epochs  accepted_epochs  acceptance_rate  transitions_per_min  indeterminate_rate  dwell_UNKNOWN_s  dwell_DISENGAGED_s  dwell_OPTIMAL_s  dwell_OVERLOAD_s
+                                           eyes_closed2.csv Eyes closed (rest) #2           64               53            0.828                 0.47               0.113             68.0                60.0              NaN               NaN
+                                          reading_task2.csv               Reading           53               53            1.000                 1.13               0.113             28.0                 NaN             62.0              16.0
+                                        retrieval_task2.csv             Retrieval           71               59            0.831                 0.42               0.153             50.0                 NaN             92.0               NaN
+          cognitive_tasks/easy_learning/easy_learning_1.csv         Easy learning          146               95            0.651                 0.21               0.042             28.0                 NaN            264.0               NaN
+cognitive_tasks/difficult_learning/difficult_learning_1.csv    Difficult learning           89               77            0.865                 0.67               0.117             48.0                 NaN            102.0              28.0
+          cognitive_tasks/disengagement/disengagement_1.csv         Disengagement           73               70            0.959                 0.82               0.143             40.0                 NaN             62.0              44.0
+
+All outputs written to outputs\holdout

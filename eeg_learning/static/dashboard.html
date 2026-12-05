@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .dash { max-width: 1200px; margin: 1.2rem auto; padding: 0 1rem; }
+  .dash h1 { font-size: 1.3rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0 1rem; }
+  .bar select, .bar button { padding: .35rem .7rem; font-size: .9rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .9rem; margin-bottom: .8rem; }
+  .panel h2 { font-size: .95rem; margin: 0 0 .3rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .panel h2 small { font-weight: normal; color: var(--muted); }
+  canvas { width: 100%; display: block; }
+  .legend span { display: inline-block; margin-right: .9rem; font-size: .8rem; }
+  .legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="dash">
+  <h1>Researcher dashboard <span class="muted" style="font-size:.85rem">(not for participants)</span></h1>
+  <div class="bar">
+    <label>Session <select id="session"></select></label>
+    <button id="btn-live">Live</button>
+    <button id="btn-replay">Replay</button>
+    <label>Speed <select id="speed"><option>1</option><option selected>10</option><option>50</option></select>×</label>
+    <span id="info" class="muted" aria-live="polite"></span>
+  </div>
+  <div class="panel"><h2>Raw signal <small id="raw-note">last 4 s, µV, 128 Hz</small></h2>
+    <canvas id="c-raw" height="140" role="img" aria-label="Raw EEG, last four seconds"></canvas></div>
+  <div class="panel"><h2>Band power <small>θ 4-8 · α 8-13 · β 13-30 Hz (log scale, per epoch)</small></h2>
+    <canvas id="c-bands" height="160" role="img" aria-label="Theta, alpha and beta power over time"></canvas>
+    <div class="legend"><span><i style="background:#2f5bd3"></i>theta</span><span><i style="background:#1f8a4c"></i>alpha</span><span><i style="background:#c27a12"></i>beta</span></div></div>
+  <div class="panel"><h2>TAR vs thresholds <small>TAR as classified (1-4 Hz corrected); dashed: OVERLOAD and OPTIMAL limits</small></h2>
+    <canvas id="c-tar" height="160" role="img" aria-label="Theta/alpha ratio over time with thresholds"></canvas></div>
+  <div class="panel"><h2>Attention cues <small>top strip: lapse cause · lines: eyes-closed index (α/β z), blink rate /min ÷ 10, eSense attention &amp; meditation ÷ 25 (if the headset sends them)</small></h2>
+    <canvas id="c-cues" height="120" role="img" aria-label="Lapse causes, eyes-closed index, blink rate and eSense over time"></canvas>
+    <div class="legend" id="cue-legend"></div></div>
+  <div class="panel"><h2>State timeline <small>▼ card by trigger source (E = EEG state, L = EEG lapse, B = behaviour, T = timer, R = random) · grey = rejected · hatched = card/break on screen · red bar = dropout</small></h2>
+    <canvas id="c-state" height="70" role="img" aria-label="Confirmed state timeline with card markers"></canvas>
+    <div class="legend" id="state-legend"></div></div>
+  <p class="note" id="summary" aria-live="polite"></p>
+</div>
+<script src="/static/charts.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+Charts.legends();
+const { css, drawRaw, drawBands, drawTar, drawCues, drawStates } = Charts;
+
+// Researcher PIN: same handling as the monitor page (researcher-only tab)
+async function pfetch(url) {
+  let res = await fetch(url, { headers: { "X-Researcher-PIN": sessionStorage.getItem("researcherPin") || "" } });
+  if (res.status === 403) {
+    const p = prompt("Researcher PIN");
+    if (p) { sessionStorage.setItem("researcherPin", p); res = await fetch(url, { headers: { "X-Researcher-PIN": p } }); }
+  }
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+  return res.json();
+}
+
+let data = null, mode = "live", cursor = null, timer = null;
+function render() {
+  if (!data) return;
+  const all = data.epochs, tEnd = cursor ?? (all.length ? all[all.length - 1].t : 0);
+  const ep = all.filter((e) => e.t <= tEnd), t0 = all.length ? all[0].t - 2 : 0, t1 = Math.max(tEnd, t0 + 10);
+  const cards = data.interventions.filter((c) => c.t != null && c.t <= tEnd);
+  drawRaw(mode === "live" ? data.raw : null);
+  $("raw-note").textContent = mode === "live" ? "last 4 s, µV, 128 Hz" : "not stored for past sessions";
+  drawBands(ep, t0, t1); drawTar(ep, data.thresholds || {}, cards, t0, t1); drawCues(ep, t0, t1); drawStates(ep, cards, data.dropouts.filter((d) => d.t != null && d.t <= tEnd), t0, t1);
+  const last = ep[ep.length - 1];
+  const counts = Object.entries(cards.reduce((a, c) => ((a[c.type] = (a[c.type] || 0) + 1), a), {})).map(([k, v]) => `${v} ${k}`).join(", ") || "none";
+  const sources = Object.entries(cards.reduce((a, c) => { const k = (c.source || c.trigger) + (c.detail ? ":" + c.detail : ""); a[k] = (a[k] || 0) + 1; return a; }, {}))
+    .map(([k, v]) => `${v} ${k}`).join(", ") || "none";
+  const att = last && last.esense_attention != null ? ` · eSense ${last.esense_attention}/${last.esense_meditation}` : "";
+  $("summary").textContent = `${data.participant} #${data.session_id} (${data.mode}, ${data.condition}) · ${mode === "live" ? (data.live ? "live" : "finished") : "replay"} at ${Math.round(tEnd)} s · `
+    + `state ${last ? last.state : "-"} · TAR ${last && !last.artifact ? last.tar.toFixed(2) : "-"} (OVERLOAD > ${data.thresholds?.overload_tar?.toFixed(2) ?? "-"}) · lapse ${last && last.lapse ? last.lapse : "none"}${att} · cards: ${counts} (by trigger: ${sources}) · dropouts: ${data.dropouts.length}`;
+}
+async function load() {
+  const sid = $("session").value;
+  data = await pfetch("/api/dashboard" + (sid ? `?session_id=${sid}` : ""));
+  render();
+}
+async function sessions() {
+  const m = await pfetch("/api/monitor");
+  const live = m.live && m.live.active ? m.live.session_id : null;
+  const keep = $("session").value;
+  $("session").innerHTML = (m.sessions || []).map((s) => `<option value="${s.session_id}">#${s.session_id} ${s.pseudonym || ""} ${s.notes || ""} ${s.condition}${s.session_id === live ? " (live)" : ""}</option>`).join("");
+  $("session").value = keep || (live ?? $("session").value);
+}
+function stop() { clearInterval(timer); timer = null; }
+$("btn-live").onclick = () => { stop(); mode = "live"; cursor = null; tick(); timer = setInterval(tick, 1000); };
+$("btn-replay").onclick = async () => {
+  stop(); mode = "replay";
+  try { await load(); } catch (e) { $("info").textContent = e.message; return; }
+  if (!data.epochs.length) { $("info").textContent = "No task epochs in this session."; return; }
+  cursor = data.epochs[0].t;
+  const end = data.epochs[data.epochs.length - 1].t;
+  timer = setInterval(() => {
+    cursor += 0.25 * Number($("speed").value);
+    if (cursor >= end) { cursor = end; stop(); }
+    render();
+  }, 250);
+};
+$("session").onchange = () => (mode === "replay" ? $("btn-replay").onclick() : tick());
+async function tick() {
+  try { if (!data) await sessions(); await load(); $("info").textContent = ""; }
+  catch (e) { $("info").textContent = e.message; }
+}
+window.addEventListener("resize", render);
+sessions().then(() => $("btn-live").onclick()).catch((e) => ($("info").textContent = e.message));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+label,DISENGAGED,INDETERMINATE,OPTIMAL,OVERLOAD
+Difficult learning,5,9,34,29
+Disengagement,5,10,26,29
+Easy learning,0,4,78,13
+Eyes closed (rest) #1,11,0,17,5
+Eyes closed (rest) #2,30,6,16,1
+Reading,9,8,59,19
+Retrieval,4,18,65,37

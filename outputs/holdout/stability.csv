@@ -1,0 +1,7 @@
+recording,label,task_epochs,accepted_epochs,acceptance_rate,transitions_per_min,indeterminate_rate,dwell_UNKNOWN_s,dwell_DISENGAGED_s,dwell_OPTIMAL_s,dwell_OVERLOAD_s
+eyes_closed2.csv,Eyes closed (rest) #2,64,53,0.828,0.47,0.113,68.0,60.0,,
+reading_task2.csv,Reading,53,53,1.0,1.13,0.113,28.0,,62.0,16.0
+retrieval_task2.csv,Retrieval,71,59,0.831,0.42,0.153,50.0,,92.0,
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,146,95,0.651,0.21,0.042,28.0,,264.0,
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,89,77,0.865,0.67,0.117,48.0,,102.0,28.0
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,73,70,0.959,0.82,0.143,40.0,,62.0,44.0

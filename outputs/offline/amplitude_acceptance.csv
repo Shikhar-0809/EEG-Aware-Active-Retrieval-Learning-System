@@ -1,0 +1,13 @@
+recording,80,100,120,150,200,250,300
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,37.1,46.1,60.7,74.2,84.3,85.4,86.5
+cognitive_tasks/disengagement/disengagement_1.csv,47.9,56.2,78.1,89.0,100.0,100.0,100.0
+cognitive_tasks/easy_learning/easy_learning_1.csv,8.2,19.9,22.6,38.4,58.2,67.8,82.2
+eeg_recording.csv,52.4,55.6,65.1,85.7,100.0,100.0,100.0
+eyes_closed.csv,29.0,32.3,37.1,38.7,48.4,51.6,54.8
+eyes_closed2.csv,71.9,73.4,76.6,78.1,84.4,87.5,96.9
+eyes_open.csv,49.3,65.3,73.3,84.0,89.3,94.7,96.0
+eyes_open2.csv,65.2,74.2,84.8,92.4,100.0,100.0,100.0
+reading_task.csv,17.6,25.5,39.2,56.9,70.6,82.4,92.2
+reading_task2.csv,60.4,64.2,77.4,90.6,100.0,100.0,100.0
+retrieval_task.csv,42.9,45.7,55.7,80.0,88.6,91.4,92.9
+retrieval_task2.csv,38.0,40.8,50.7,64.8,88.7,93.0,97.2

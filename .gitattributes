@@ -1,0 +1,5 @@
+* text=auto
+*.csv -text
+*.gdf -text
+*.png -text
+*.bat text eol=crlf

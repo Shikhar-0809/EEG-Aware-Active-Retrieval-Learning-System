@@ -1,0 +1,239 @@
+{
+  "_note": "Pre-authored fallback items, same schema as generated items. Used when the AI API is unavailable, times out, or returns generable:false.",
+  "quiz": {
+    "weighted_graph": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "path length is the sum of edge weights",
+      "bloom_level": "apply",
+      "question": "A route uses edges of weights 3, 3 and 3. Another uses one edge of weight 10. Which is shorter?",
+      "answer_key": "The three-edge route, because its total weight is 9, which is less than 10.",
+      "required_elements": [
+        "three-edge route",
+        "total 9 less than 10"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "Path length is the sum of the edge weights, not the number of edges."
+    },
+    "bfs_limits": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "fewest edges differs from least weight",
+      "bloom_level": "analyse",
+      "question": "When would breadth-first search still give correct shortest paths on a weighted graph?",
+      "answer_key": "When every edge has the same weight, because then fewest edges and smallest total weight are the same.",
+      "required_elements": [
+        "every edge has the same weight",
+        "fewest edges equals smallest total weight"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "BFS counts edges, which matches total weight only when all weights are equal."
+    },
+    "relaxation": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "relaxation only lowers a distance when the new route is cheaper",
+      "bloom_level": "apply",
+      "question": "dist[u] is 5, dist[v] is 6 and the edge u→v has weight 2. What does relaxing it change?",
+      "answer_key": "Nothing, because 5 + 2 = 7 is not smaller than 6.",
+      "required_elements": [
+        "nothing changes",
+        "7 not smaller than 6"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "Relaxation only updates dist[v] when dist[u] + w is smaller than dist[v]."
+    },
+    "dijkstra": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "Dijkstra finishes the smallest unfinished vertex",
+      "bloom_level": "apply",
+      "question": "After A is finished, dist[B] is 4 and dist[C] is 1. Which vertex does Dijkstra finish next, and why?",
+      "answer_key": "C is finished next, because it is the unfinished vertex with the smallest dist value.",
+      "required_elements": [
+        "C is finished next",
+        "smallest dist value"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "Dijkstra always finishes the unfinished vertex with the smallest dist."
+    },
+    "finalization_invariant": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "non-negative weights guarantee a finished vertex is correct",
+      "bloom_level": "analyse",
+      "question": "Why can no undiscovered route make a finished vertex cheaper when weights are non-negative?",
+      "answer_key": "Such a route must leave through an unfinished vertex whose dist is already at least as large, and extra edges can only add weight.",
+      "required_elements": [
+        "leaves through an unfinished vertex at least as large",
+        "extra edges only add weight"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "The argument relies on edges only ever adding weight."
+    },
+    "negative_edges": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "a negative edge can undercut a finished vertex",
+      "bloom_level": "apply",
+      "question": "Edges are A→B 2, A→C 3, C→B −2. Why is Dijkstra's answer for B wrong?",
+      "answer_key": "It finishes B at 2 before C is processed, but A→C→B costs 1, which is cheaper.",
+      "required_elements": [
+        "finishes B at 2",
+        "A→C→B costs 1"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "A negative edge can make a route cheaper after its end vertex is already finished."
+    },
+    "bellman_ford": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "each round fixes one more edge",
+      "bloom_level": "apply",
+      "question": "After the first round of Bellman-Ford, which shortest paths are guaranteed to be correct?",
+      "answer_key": "Every shortest path that uses only one edge, because its single edge has now been relaxed.",
+      "required_elements": [
+        "shortest path that uses one edge"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Round k guarantees every shortest path with at most k edges."
+    }
+  },
+  "explanation": {
+    "weighted_graph": {
+      "generable": true,
+      "reason": "",
+      "concept": "weighted graphs and path length",
+      "concrete_instance": "A→C→B→D with weights 1, 2, 1 has length 4.",
+      "explanation": "Take the path A to C to B to D. Its edges have weights 1, 2 and 1. Add them up. The total is 4. That total is the path's length. Now take A to B to D. It has fewer edges, with weights 4 and 1. Its total is 5. So the path with more edges is shorter. In a weighted graph, length means the sum of the weights, not the count of edges.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    },
+    "bfs_limits": {
+      "generable": true,
+      "reason": "",
+      "concept": "why breadth-first search fails with weights",
+      "concrete_instance": "BFS reaches D in two edges with length 5, missing the three-edge path of length 4.",
+      "explanation": "Breadth-first search reaches D from A in two edges. One of those routes has length 5. But A to C to B to D has length 4. It uses three edges, so BFS never prefers it. BFS counts edges, one layer at a time. It ignores how heavy each edge is. So it finds the fewest edges, not the smallest total. That only matches when all weights are equal.",
+      "new_terms_introduced": [],
+      "word_count": 71
+    },
+    "relaxation": {
+      "generable": true,
+      "reason": "",
+      "concept": "edge relaxation",
+      "concrete_instance": "dist[C] = 1, edge C→B weighs 2, so dist[B] drops from 4 to 3.",
+      "explanation": "The best known distance to C is 1. The best known distance to B is 4. The edge from C to B weighs 2. Going through C costs 1 plus 2, which is 3. Three is less than 4. So we lower the distance to B to 3. We also note that B is reached through C. This check is called relaxing the edge. It only ever lowers a distance.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    },
+    "dijkstra": {
+      "generable": true,
+      "reason": "",
+      "concept": "Dijkstra's algorithm",
+      "concrete_instance": "From A: finish A, then C at 1, then B at 3, then D at 4.",
+      "explanation": "Start at A with distance 0. Finish A and check its edges. B gets 4 and C gets 1. C is the smallest unfinished value, so finish C. Its edges lower B to 3 and set D to 6. B is now smallest, so finish B. Its edge lowers D to 4. Finish D. That is Dijkstra's algorithm: always finish the smallest unfinished vertex, then check its edges.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    },
+    "finalization_invariant": {
+      "generable": true,
+      "reason": "",
+      "concept": "why Dijkstra can finish a vertex",
+      "concrete_instance": "B is finished at 3 while D is still at 6; any route through D already costs at least 6.",
+      "explanation": "Suppose B is the smallest unfinished vertex, at 3. Every other unfinished vertex, like D at 6, costs at least 3. Any other route to B must pass through one of them. Then it adds more edges. With no negative weights, edges only add cost. So that route cannot come in below 3. That is why Dijkstra can finish B and never look at it again.",
+      "new_terms_introduced": [],
+      "word_count": 70
+    },
+    "negative_edges": {
+      "generable": true,
+      "reason": "",
+      "concept": "negative edge weights",
+      "concrete_instance": "A→B 2 is finished first, but A→C→B costs 3 − 2 = 1.",
+      "explanation": "From A, B costs 2 and C costs 3. B is smallest, so Dijkstra finishes B at 2. Then C is finished. The edge from C to B weighs minus 2. So A to C to B costs 3 minus 2, which is 1. That is cheaper than 2. But B is already finished, so the answer stays wrong. A negative weight breaks the idea that edges only add cost.",
+      "new_terms_introduced": [],
+      "word_count": 74
+    },
+    "bellman_ford": {
+      "generable": true,
+      "reason": "",
+      "concept": "the Bellman-Ford algorithm",
+      "concrete_instance": "With 3 vertices, 2 rounds give B its true distance of 1.",
+      "explanation": "Take the graph with 3 vertices and the minus 2 edge. Check every edge once. That is one round. Then do a second round. After 2 rounds, B has its true distance, 1. A shortest path never repeats a vertex. So with V vertices it has at most V minus 1 edges. Each round fixes one more edge. That is Bellman-Ford: V minus 1 rounds of checking every edge.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    }
+  },
+  "flashcard": {
+    "weighted_graph": {
+      "generable": true,
+      "reason": "",
+      "concept": "weighted graphs and path length",
+      "front": "What is the length of a path with edge weights 1, 2 and 1?",
+      "back": "4.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "bfs_limits": {
+      "generable": true,
+      "reason": "",
+      "concept": "why breadth-first search fails with weights",
+      "front": "What does breadth-first search minimise?",
+      "back": "The number of edges.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "relaxation": {
+      "generable": true,
+      "reason": "",
+      "concept": "edge relaxation",
+      "front": "At the start, what is dist for every vertex except the source?",
+      "back": "Infinity.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "dijkstra": {
+      "generable": true,
+      "reason": "",
+      "concept": "Dijkstra's algorithm",
+      "front": "Which vertex does Dijkstra finish next?",
+      "back": "The unfinished vertex with the smallest dist.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "finalization_invariant": {
+      "generable": true,
+      "reason": "",
+      "concept": "why Dijkstra can finish a vertex",
+      "front": "Does Dijkstra ever revisit a finished vertex?",
+      "back": "No.",
+      "expected_recall_seconds": 3,
+      "difficulty": "easy"
+    },
+    "negative_edges": {
+      "generable": true,
+      "reason": "",
+      "concept": "negative edge weights",
+      "front": "What kind of edge weight breaks Dijkstra's algorithm?",
+      "back": "A negative weight.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "bellman_ford": {
+      "generable": true,
+      "reason": "",
+      "concept": "the Bellman-Ford algorithm",
+      "front": "How many rounds does Bellman-Ford run for V vertices?",
+      "back": "V − 1 rounds.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+recording,label,set,variant,evidence,native_s,condition,t_s,type,trigger,trigger_source,trigger_detail,trigger_state,status
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,110.5,flashcard,state,eeg_state,,DISENGAGED,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,230.5,flashcard,state,eeg_state,,DISENGAGED,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,350.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,470.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,590.5,flashcard,behaviour,behaviour,repeated_misses,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,adaptive,710.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,111.0,flashcard,random,random_schedule,,DISENGAGED,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,231.0,flashcard,random,random_schedule,,DISENGAGED,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,351.0,quiz,random,random_schedule,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,471.0,quiz,random,random_schedule,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,591.0,flashcard,random,random_schedule,,OPTIMAL,answered
+reading_task.csv,Reading,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",104.0,random,711.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,native,real length (evaluation),142.0,adaptive,18.5,break,lapse,eeg_lapse,eyes_closed,UNKNOWN,answered
+retrieval_task.csv,Retrieval,tuning,native,real length (evaluation),142.0,random,19.0,break,random,random_schedule,,UNKNOWN,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,18.5,break,lapse,eeg_lapse,eyes_closed,UNKNOWN,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,240.5,quiz,timer,timer,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,448.5,break,lapse,eeg_lapse,eyes_closed,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,568.5,quiz,state,eeg_state,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,732.5,break,lapse,eeg_lapse,eyes_closed,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,adaptive,852.5,quiz,state,eeg_state,,OPTIMAL,shown
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,19.0,break,random,random_schedule,,UNKNOWN,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,241.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,449.0,break,random,random_schedule,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,569.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,733.0,break,random,random_schedule,,OPTIMAL,answered
+retrieval_task.csv,Retrieval,tuning,looped_900s,"system/timing test (looped, may contain seam artefacts)",142.0,random,853.0,quiz,random,random_schedule,,OPTIMAL,shown
+reading_task2.csv,Reading,holdout,native,real length (evaluation),108.0,adaptive,92.5,explanation,state,eeg_state,,OVERLOAD,shown
+reading_task2.csv,Reading,holdout,native,real length (evaluation),108.0,random,93.0,explanation,random,random_schedule,,OVERLOAD,shown
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,92.5,explanation,state,eeg_state,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,212.5,explanation,state,eeg_state,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,332.5,explanation,state,eeg_state,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,452.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,572.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,adaptive,692.5,quiz,state,eeg_state,,OPTIMAL,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,93.0,explanation,random,random_schedule,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,213.0,explanation,random,random_schedule,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,333.0,explanation,random,random_schedule,,OVERLOAD,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,453.0,quiz,random,random_schedule,,OPTIMAL,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,573.0,quiz,random,random_schedule,,OPTIMAL,answered
+reading_task2.csv,Reading,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",108.0,random,693.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,adaptive,240.5,quiz,timer,timer,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,adaptive,480.5,quiz,timer,timer,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,adaptive,720.5,quiz,timer,timer,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,random,241.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,random,481.0,quiz,random,random_schedule,,OPTIMAL,answered
+retrieval_task2.csv,Retrieval,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",144.0,random,721.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,native,real length (evaluation),295.0,adaptive,240.5,quiz,timer,timer,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,native,real length (evaluation),295.0,random,241.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,adaptive,240.5,quiz,timer,timer,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,adaptive,480.5,quiz,timer,timer,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,adaptive,720.5,quiz,timer,timer,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,adaptive,840.5,explanation,behaviour,behaviour,slow_wrong,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,random,241.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,random,481.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,random,721.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/easy_learning/easy_learning_1.csv,Easy learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",295.0,random,841.0,explanation,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,native,real length (evaluation),180.0,adaptive,152.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,native,real length (evaluation),180.0,random,153.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,152.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,272.5,quiz,state,eeg_state,,OPTIMAL,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,392.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,512.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,632.5,quiz,state,eeg_state,,OPTIMAL,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,adaptive,752.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,153.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,273.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,393.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,513.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,633.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/difficult_learning/difficult_learning_1.csv,Difficult learning,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",180.0,random,753.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,native,real length (evaluation),149.0,adaptive,104.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,native,real length (evaluation),149.0,random,105.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,104.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,224.5,break,state,eeg_state,,BREAK,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,344.5,quiz,state,eeg_state,,OPTIMAL,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,464.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,584.5,break,state,eeg_state,,BREAK,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,adaptive,704.5,explanation,state,eeg_state,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,105.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,225.0,break,random,random_schedule,,BREAK,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,345.0,quiz,random,random_schedule,,OPTIMAL,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,465.0,explanation,random,random_schedule,,OVERLOAD,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,585.0,break,random,random_schedule,,BREAK,answered
+cognitive_tasks/disengagement/disengagement_1.csv,Disengagement,holdout,looped_900s,"system/timing test (looped, may contain seam artefacts)",149.0,random,705.0,explanation,random,random_schedule,,OVERLOAD,answered

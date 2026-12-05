@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.env
+# local session data and generated study outputs
+data/sessions.db*
+outputs/export/
+outputs/study/
+outputs/blind_marking/
+# old ChatGPT-era prototype, kept locally for reference only
+archive/
+data/raw/
+data/validation_blocks/
+.claude/

@@ -1,0 +1,39 @@
+{
+ "calls": 216,
+ "planned": 216,
+ "stopped": "",
+ "by_type": {
+  "quiz": {
+   "calls": 54,
+   "failed": 2,
+   "ttfb_median": 1084,
+   "ttfb_p95": 1635,
+   "total_median": 1786,
+   "total_p95": 2265
+  },
+  "flashcard": {
+   "calls": 54,
+   "failed": 2,
+   "ttfb_median": 1074,
+   "ttfb_p95": 2345,
+   "total_median": 1284,
+   "total_p95": 2574
+  },
+  "explanation": {
+   "calls": 54,
+   "failed": 1,
+   "ttfb_median": 1092,
+   "ttfb_p95": 1626,
+   "total_median": 1830,
+   "total_p95": 2447
+  },
+  "break": {
+   "calls": 54,
+   "failed": 2,
+   "ttfb_median": 1111,
+   "ttfb_p95": 1678,
+   "total_median": 1320,
+   "total_p95": 1982
+  }
+ }
+}

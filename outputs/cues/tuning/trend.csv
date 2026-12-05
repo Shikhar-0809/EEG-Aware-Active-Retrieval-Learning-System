@@ -1,0 +1,5 @@
+set,recording,role,seconds,epochs_with_slope,max_abs_slope_sd_per_min,flagged_pct,rising_flags,falling_flags
+tuning,eyes_closed.csv,baseline_closed,126,0,,0.0,0,0
+tuning,eyes_open.csv,baseline_open,152,15,0.94,0.0,0,0
+tuning,reading_task.csv,task,104,0,,0.0,0,0
+tuning,retrieval_task.csv,task,142,10,0.44,0.0,0,0

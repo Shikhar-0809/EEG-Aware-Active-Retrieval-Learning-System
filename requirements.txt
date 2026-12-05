@@ -1,0 +1,11 @@
+# Verified 4 Dec 2026 on Python 3.12.13 with these exact versions (103 tests pass). Python 3.12 or newer
+# is required; an earlier note claimed 3.13.1 as well, which has not been re-verified.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+matplotlib==3.11.2
+flask==3.1.3
+anthropic==2.14.0
+google-genai==3.6.1
+pyserial==3.5
+python-dotenv==1.2.4

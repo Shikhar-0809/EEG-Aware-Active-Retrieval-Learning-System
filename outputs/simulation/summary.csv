@@ -1,0 +1,7 @@
+variant,condition,runs,runs_with_a_card,cards,n_eeg_triggered,n_lapse_eyes_closed,n_lapse_movement,n_lapse_blink_rate,n_behaviour_idle,n_behaviour_slow_wrong,n_behaviour_repeated_misses,n_behaviour_fast_correct,n_timer,n_random,n_quiz,n_flashcard,n_explanation,n_break,time_to_first_card_s,OPTIMAL_pct,OVERLOAD_pct,DISENGAGED_pct,UNKNOWN_pct,BREAK_pct,lapse_eyes_closed_pct,lapse_movement_pct,lapse_blink_rate_pct
+native,adaptive,7,5,0.71,0.43,0.14,0.0,0.0,0.0,0.0,0.0,0.0,0.14,0.0,0.14,0.0,0.43,0.14,121.7,70.94,2.99,0.0,26.06,0.0,0.61,0.0,8.59
+native,random,7,5,0.71,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.71,0.14,0.0,0.43,0.14,122.2,70.94,2.99,0.0,26.06,0.0,0.61,0.0,8.59
+native,control,7,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,66.89,8.61,0.0,24.49,0.0,0.83,0.0,9.57
+looped_900s,adaptive,7,7,5.29,3.57,0.43,0.0,0.0,0.0,0.14,0.14,0.0,1.0,0.0,2.57,0.43,1.57,0.71,137.07,70.51,14.66,4.41,4.81,5.59,1.11,0.0,7.7
+looped_900s,random,7,7,5.29,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.29,2.57,0.43,1.57,0.71,137.57,69.71,14.66,5.19,4.84,5.59,1.11,0.0,7.7
+looped_900s,control,7,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,72.47,14.99,3.7,3.93,4.91,0.51,0.0,9.44

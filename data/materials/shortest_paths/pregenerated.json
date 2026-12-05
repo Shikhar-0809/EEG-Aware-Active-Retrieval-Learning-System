@@ -1,0 +1,301 @@
+{
+ "quiz": {
+  "weighted_graph": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "path length is calculated by summing edge weights",
+   "bloom_level": "apply",
+   "question": "If path X consists of two edges with weights 3 and 5, and path Y consists of four edges with weights 1, 1, 1, and 1, which path has a shorter length?",
+   "answer_key": "Path Y is shorter. Path X has a length of 8, while path Y has a length of 4.",
+   "required_elements": [
+    "Path Y is shorter",
+    "Path X length is 8",
+    "Path Y length is 4"
+   ],
+   "acceptable_variants": [
+    "Path Y is shorter because its length is 4, whereas path X has a length of 8."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "The length of a path is determined by the sum of its edge weights, not the number of edges."
+  },
+  "bfs_limits": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "Breadth-first search fails to find the shortest path in weighted graphs because it prioritize the number of edges over the total weight.",
+   "bloom_level": "analyse",
+   "question": "Why does breadth-first search yield an incorrect shortest path in a graph where edge weights differ?",
+   "answer_key": "BFS only identifies the path with the fewest edges. In weighted graphs, this route may have a higher total weight than a path consisting of more edges with smaller individual weights.",
+   "required_elements": [
+    "BFS counts edges",
+    "fewer edges does not mean smaller total weight"
+   ],
+   "acceptable_variants": [
+    "It assumes the fewest edges equal the smallest weight, ignoring the actual cost differences between individual edges.",
+    "Because BFS prioritizes the number of edges, it ignores the total path weight which may be lower on routes with more edges."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that BFS focuses on the quantity of edges rather than the sum of weights."
+  },
+  "relaxation": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The condition for updating a distance during edge relaxation",
+   "bloom_level": "apply",
+   "question": "If an algorithm is relaxing an edge from U to V with weight 5, under what specific condition will the distance to V be updated?",
+   "answer_key": "The distance to V is updated only if the sum of the distance to U and the edge weight 5 is strictly less than the current recorded distance to V.",
+   "required_elements": [
+    "sum of distance to U and edge weight",
+    "must be less than current distance to V"
+   ],
+   "acceptable_variants": [
+    "The update occurs if dist[U] plus five is smaller than the existing value of dist[V].",
+    "Only if the path through U provides a total weight smaller than the previously stored distance to V will the algorithm change the distance value."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "The distance to V is only updated if the new calculated path through U has a smaller total weight than the best path known previously."
+  },
+  "dijkstra": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The selection criterion for the next vertex in Dijkstra's algorithm",
+   "bloom_level": "analyse",
+   "question": "When selecting the next vertex to finish in Dijkstra's algorithm, why is the unfinished vertex with the smallest distance value chosen?",
+   "answer_key": "It ensures that the shortest path to that specific vertex has been determined, as no other path can potentially lower its distance later.",
+   "required_elements": [
+    "ensures shortest path is determined",
+    "cannot be lowered by other paths"
+   ],
+   "acceptable_variants": [
+    "Because it guarantees the current distance is the shortest possible, preventing any subsequent updates from smaller values.",
+    "Selecting the minimum ensures the shortest distance is finalized for that vertex."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "Dijkstra's algorithm selects the vertex with the smallest distance value because this confirms that its shortest path has been permanently identified."
+  },
+  "finalization_invariant": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "why finishing a vertex in Dijkstra is safe",
+   "bloom_level": "analyse",
+   "question": "If vertex u is the smallest unfinished vertex, why can no other route to u later decrease its current distance value?",
+   "answer_key": "Any alternative route must pass through an unfinished vertex with a distance already greater than or equal to u, and adding edges only increases path weights.",
+   "required_elements": [
+    "other routes pass through unfinished vertices",
+    "distance to unfinished vertices is already greater than or equal to u",
+    "additional edges only increase path weight"
+   ],
+   "acceptable_variants": [
+    "Because any path through another unfinished vertex starts with a distance at least as large as u's, and adding more edges cannot reduce the total weight.",
+    "Since u is the smallest, all other potential paths must go through nodes with higher distances, and additional edges will only add further weight."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "You missed that any alternative path would require passing through a vertex already known to be at least as distant as u, and adding edges can only increase the total length."
+  },
+  "negative_edges": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "negative edge weights invalidate the assumption that finished distances are optimal",
+   "bloom_level": "analyse",
+   "question": "Why does the presence of a negative edge weight cause Dijkstra's algorithm to produce an incorrect shortest distance?",
+   "answer_key": "Because a path involving the negative edge might be found after the destination vertex is already marked finished, rendering the previously recorded distance value obsolete.",
+   "required_elements": [
+    "path found after finishing",
+    "previous distance is obsolete"
+   ],
+   "acceptable_variants": [
+    "The algorithm cannot account for a cheaper path found later if the destination was already marked finished before checking the negative edge."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "The algorithm assumes that once a vertex is finished, no cheaper path can be found, but negative edges can make later paths cheaper than the one recorded."
+  },
+  "bellman_ford": {
+   "generable": true,
+   "reason": "",
+   "target_idea": "The total number of edges in a shortest path within a graph of V vertices.",
+   "bloom_level": "apply",
+   "question": "If a graph contains V vertices, why is it sufficient for the Bellman-Ford algorithm to relax all edges V - 1 times to guarantee the shortest path is found?",
+   "answer_key": "A shortest path cannot visit a vertex twice, meaning it can contain at most V - 1 edges. Therefore, after V - 1 rounds, all shortest paths are correctly calculated.",
+   "required_elements": [
+    "shortest path visits no vertex twice",
+    "at most V - 1 edges"
+   ],
+   "acceptable_variants": [
+    "Since a shortest path cannot contain cycles, it is limited to a maximum of V - 1 edges, which are all correctly identified after V - 1 iterations."
+   ],
+   "difficulty": "moderate",
+   "feedback_if_missed": "A shortest path does not revisit vertices, limiting it to a maximum of V - 1 edges."
+  }
+ },
+ "explanation": {
+  "weighted_graph": {
+   "generable": true,
+   "reason": "",
+   "concept": "weighted graphs and path length",
+   "concrete_instance": "A path goes from A to C with weight 1, then to B with weight 2. The total length is 1 plus 2, which equals 3.",
+   "explanation": "A path goes from A to C with weight 1, then to B with weight 2. The total length is 1 plus 2, which equals 3. A weighted graph is a collection of points called vertices connected by lines called edges. Each edge has an assigned number called a weight. These weights represent costs like travel time or flight prices. The length of a path is not the count of edges used. It is the sum of the weights of all edges in that path. Like choosing a route between two cities based on road distance, we add the individual weights to find the total cost. This total cost is the length of the path.",
+   "new_terms_introduced": [],
+   "word_count": 128
+  },
+  "bfs_limits": {
+   "generable": true,
+   "reason": "",
+   "concept": "why breadth-first search fails with weights",
+   "concrete_instance": "Consider A to B as 4 and A to C as 1. Consider C to B as 2. BFS sees path A to B as one edge. It sees A to C to B as two edges. BFS picks A to B because it has fewer edges. However, A to B costs 4. A to C to B costs 1 plus 2, which equals 3. The cheaper path uses more edges.",
+   "explanation": "Consider A to B as 4 and A to C as 1. Consider C to B as 2. BFS sees path A to B as one edge. It sees A to C to B as two edges. BFS picks A to B because it has fewer edges. However, A to B costs 4. A to C to B costs 1 plus 2, which equals 3. The cheaper path uses more edges. Breadth-first search explores a graph by counting edges. It finds the path with the fewest edges. This logic assumes all paths with fewer edges are better. When edges have different weights, this assumption fails. A path with many cheap edges can cost less than a path with few expensive edges. BFS ignores the total weight of the path. It only cares about the number of edges. Therefore, it misses the cheapest route.",
+   "new_terms_introduced": [],
+   "word_count": 149
+  },
+  "relaxation": {
+   "generable": true,
+   "reason": "",
+   "concept": "edge relaxation",
+   "concrete_instance": "Suppose the known distance to C is 1 and to B is 4. An edge exists from C to B with weight 2. Adding 1 and 2 gives 3. Because 3 is less than 4, the known distance to B becomes 3.",
+   "explanation": "Suppose the known distance to C is 1 and to B is 4. An edge exists from C to B with weight 2. Adding 1 and 2 gives 3. Because 3 is less than 4, the known distance to B becomes 3. Edge relaxation is a basic step in finding the shortest path. An algorithm maintains a list of the shortest distances found so far to each point. It examines a specific edge connecting two points. It checks if traveling through the start point creates a shorter route to the end point. If the new path is cheaper than the currently known distance, the algorithm updates the record. If the existing path is already shorter, the algorithm makes no changes. This process ensures the recorded distance is always the smallest possible value found.",
+   "new_terms_introduced": [],
+   "word_count": 147
+  },
+  "dijkstra": {
+   "generable": true,
+   "reason": "",
+   "concept": "Dijkstra's algorithm",
+   "concrete_instance": "Starting at node A, the algorithm picks A as the shortest, then relaxes its neighbors. Next, it picks the neighbor with the smallest distance, node C, and relaxes its edges. This updates the distance to node B. Finally, it picks B and then D. The shortest path found is A to C to B to D.",
+   "explanation": "Starting at node A, the algorithm picks A as the shortest, then relaxes its neighbors. Next, it picks the neighbor with the smallest distance, node C, and relaxes its edges. This updates the distance to node B. Finally, it picks B and then D. The shortest path found is A to C to B to D. Dijkstra's algorithm finds the shortest path to all reachable locations. It keeps a list of unfinished locations. At each step, it chooses the location with the lowest known distance. It marks this location as finished. Then it improves the known routes to all neighbors of that location. This process repeats until every reachable location is finished. This ensures the algorithm always expands the best current path first.",
+   "new_terms_introduced": [],
+   "word_count": 139
+  },
+  "finalization_invariant": {
+   "generable": true,
+   "reason": "",
+   "concept": "why Dijkstra can finish a vertex",
+   "concrete_instance": "Suppose vertex U has distance 1 and vertex X has distance 2. Dijkstra picks U as the smallest unfinished vertex. Any other path to U goes through X. Since the distance to X is already 2, adding more edges to that path makes it longer. The path through U stays shorter.",
+   "explanation": "Suppose vertex U has distance 1 and vertex X has distance 2. Dijkstra picks U as the smallest unfinished vertex. Any other path to U goes through X. Since the distance to X is already 2, adding more edges to that path makes it longer. The path through U stays shorter. Dijkstra finishes a vertex when it has the smallest distance value among all remaining vertices. At this point, that distance is the true shortest distance to the vertex. No other route to this vertex can be cheaper. Any alternative path must pass through a different unfinished vertex with a larger distance value. Because all edge weights are positive, adding more edges to these alternative paths increases their total weight. Therefore, no other path can eventually result in a shorter distance than the one already found.",
+   "new_terms_introduced": [],
+   "word_count": 149
+  },
+  "negative_edges": {
+   "generable": true,
+   "reason": "",
+   "concept": "negative edge weights",
+   "concrete_instance": "Consider edges A to B with weight 2, A to C with weight 3, and C to B with weight negative 2. Dijkstra's algorithm sets the distance to B as 2. It finishes B because 2 is the smallest value. However, the route A to C to B costs 1. The algorithm ignores this cheaper path because it already finished B.",
+   "explanation": "Consider edges A to B with weight 2, A to C with weight 3, and C to B with weight negative 2. Dijkstra's algorithm sets the distance to B as 2. It finishes B because 2 is the smallest value. However, the route A to C to B costs 1. The algorithm ignores this cheaper path because it already finished B. Some graph edges have a cost less than zero. These are negative edge weights. Dijkstra's algorithm assumes all costs are zero or more. It finishes a vertex when it finds the lowest distance. It assumes adding more edges only increases the cost. Negative edges can make a route cheaper later on. The algorithm fails if any edge has a negative value.",
+   "new_terms_introduced": [],
+   "word_count": 139
+  },
+  "bellman_ford": {
+   "generable": true,
+   "reason": "",
+   "concept": "the Bellman-Ford algorithm",
+   "concrete_instance": "In a graph with three vertices, Bellman-Ford performs two rounds of edge relaxation. This process correctly identifies the shortest path to a vertex even when the path contains a negative edge weight.",
+   "explanation": "In a graph with three vertices, Bellman-Ford performs two rounds of edge relaxation. This process correctly identifies the shortest path to a vertex even when the path contains a negative edge weight. The Bellman-Ford algorithm calculates the shortest path from a starting point to all other points. It works by updating every edge in the graph. It repeats this update process multiple times. The algorithm completes one less round than the total number of vertices. This ensures that every shortest path is accurate. The method works even when some edge weights are negative. It replaces the specific order of vertex completion used by other methods. It runs slower than other algorithms because it checks every edge repeatedly. It can also identify if a negative cycle exists. A cycle is a path that starts and ends at the same vertex.",
+   "new_terms_introduced": [],
+   "word_count": 149
+  }
+ },
+ "flashcard": {
+  "weighted_graph": {
+   "generable": true,
+   "reason": "",
+   "concept": "weighted graphs and path length",
+   "front": "How is the total length of a path calculated in a weighted graph?",
+   "back": "The path length is the sum of the weights of its individual edges.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "relaxation": {
+   "generable": true,
+   "reason": "",
+   "concept": "edge relaxation",
+   "front": "What does the relaxation process record when it updates dist[v]?",
+   "back": "It records u as the previous vertex on v's path.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "dijkstra": {
+   "generable": true,
+   "reason": "",
+   "concept": "Dijkstra's algorithm",
+   "front": "What data structure keeps unfinished vertices to allow efficient extraction of the smallest distance?",
+   "back": "A priority queue.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "finalization_invariant": {
+   "generable": true,
+   "reason": "",
+   "concept": "why Dijkstra can finish a vertex",
+   "front": "Why is it safe for Dijkstra to never revisit a finished vertex?",
+   "back": "The smallest unfinished vertex distance is already the true shortest distance when all edge weights are non-negative.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "negative_edges": {
+   "generable": true,
+   "reason": "",
+   "concept": "negative edge weights",
+   "front": "What data structure does Dijkstra's algorithm use to store unfinished vertices?",
+   "back": "A priority queue.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  },
+  "bellman_ford": {
+   "generable": true,
+   "reason": "",
+   "concept": "the Bellman-Ford algorithm",
+   "front": "How many rounds does Bellman-Ford use to check for a negative cycle?",
+   "back": "One extra round.",
+   "expected_recall_seconds": 5,
+   "difficulty": "easy"
+  }
+ },
+ "break": {
+  "weighted_graph": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "The length of a path is the sum of the weights of its edges, not the number of edges.",
+   "rest_instruction": "Sitting quietly or looking out of a window allows for a period without new information input. Digital devices, reading, or video viewing are not utilized during this interval.",
+   "suggested_seconds": 180
+  },
+  "bfs_limits": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "A long route made of many cheap edges can beat a short route made of a few expensive ones.",
+   "rest_instruction": "Sitting quietly or walking without reading, watching videos, or using a phone allows information to settle.",
+   "suggested_seconds": 180
+  },
+  "relaxation": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "To relax an edge from u to v with weight w, we ask whether going through u gives a better route to v than the best one known.",
+   "rest_instruction": "Sitting quietly, looking out of a window, or walking allows for a period without any phone use, messages, reading, or video.",
+   "suggested_seconds": 180
+  },
+  "dijkstra": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "Dijkstra's algorithm decides the order of relaxations in a careful way.",
+   "rest_instruction": "Sitting quietly or looking out of a window allows for a period without new information or activity. This time does not include phone usage, reading, or video.",
+   "suggested_seconds": 180
+  },
+  "finalization_invariant": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "When a vertex u is chosen as the smallest unfinished vertex, dist[u] is already the true shortest distance.",
+   "rest_instruction": "Sitting quietly, walking, or looking out of a window allows information to remain stationary without the addition of new inputs.",
+   "suggested_seconds": 180
+  },
+  "negative_edges": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "Dijkstra's algorithm must not be used when any edge weight is negative.",
+   "rest_instruction": "Sitting quietly, looking out of a window, or walking allows for a period without new information. Avoiding phones, messages, reading, and video prevents the intake of additional data.",
+   "suggested_seconds": 180
+  },
+  "bellman_ford": {
+   "generable": true,
+   "reason": "",
+   "resumption_anchor": "The Bellman-Ford algorithm handles negative weights by relaxing every edge in the graph and repeating this process V - 1 times.",
+   "rest_instruction": "Sitting quietly or walking without reading, checking messages, or watching video allows the information to stabilize. Limiting sensory input ensures that no new data competes with these concepts.",
+   "suggested_seconds": 180
+  }
+ }
+}

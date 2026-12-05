@@ -1,0 +1,247 @@
+{
+  "_note": "Pre-authored fallback items (PROMPT_TEMPLATES.md, FAILED -> PENDING path). Used when the Claude API is unavailable, times out, or returns generable:false. Same schema as the generated items.",
+  "quiz": {
+    "direct_addressing": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "direct addressing needs one slot per possible key",
+      "bloom_level": "apply",
+      "question": "A shop's product codes are 12-digit numbers but it sells only 500 products. Why is direct addressing a poor fit?",
+      "answer_key": "Direct addressing needs one array slot for every possible key, so a 12-digit key space would need a trillion slots for only 500 records.",
+      "required_elements": [
+        "one slot for every possible key",
+        "trillion slots for 500 records"
+      ],
+      "acceptable_variants": [
+        "the array would be enormous and almost entirely empty"
+      ],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Direct addressing allocates a slot for every possible key, not just the keys in use."
+    },
+    "hash_function": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "a hash function must be deterministic",
+      "bloom_level": "analyse",
+      "question": "What would go wrong if a hash function returned a different slot each time it was given the same key?",
+      "answer_key": "A record could not be found again, because a search would compute a different slot from the one used when the record was stored.",
+      "required_elements": [
+        "record could not be found",
+        "search looks in a different slot"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "Search recomputes h(k), so it only works if h gives the same slot every time."
+    },
+    "collision": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "collisions are guaranteed when keys outnumber slots",
+      "bloom_level": "apply",
+      "question": "A table has 100 slots and stores 101 keys. Without knowing the hash function, what can you say for certain?",
+      "answer_key": "At least two keys share a slot, because there are more keys than slots (the pigeonhole principle).",
+      "required_elements": [
+        "at least two keys share a slot",
+        "more keys than slots"
+      ],
+      "acceptable_variants": [
+        "there must be a collision"
+      ],
+      "difficulty": "easy",
+      "feedback_if_missed": "With more keys than slots, the pigeonhole principle forces at least one collision."
+    },
+    "separate_chaining": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "chaining search cost depends on chain length",
+      "bloom_level": "analyse",
+      "question": "In a chained table, why does searching for a key that is absent sometimes finish instantly and sometimes take long?",
+      "answer_key": "The search walks only the chain at h(k); if that chain is empty it stops at once, but if it is long every record in it must be checked.",
+      "required_elements": [
+        "walks the chain at that slot",
+        "empty chain stops at once",
+        "long chain checks every record"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "The cost is the length of the one chain at slot h(k)."
+    },
+    "linear_probing": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "linear probing search stops at an empty slot",
+      "bloom_level": "apply",
+      "question": "Using linear probing with m = 10, 15 is in slot 5 and 25 in slot 6. Which slots does a search for 45 check?",
+      "answer_key": "Slots 5, 6 and then 7; slot 7 is empty, so the search stops and reports that 45 is absent.",
+      "required_elements": [
+        "slots 5 6 and 7",
+        "stops at the empty slot"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "A probe sequence continues past occupied slots and stops at the first empty one."
+    },
+    "load_factor": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "load factor equals average chain length in chaining",
+      "bloom_level": "apply",
+      "question": "A chained table has 200 slots and 600 records spread evenly. About how many records does a search examine?",
+      "answer_key": "The load factor is 600/200 = 3, so a search examines about 1 + 3 = 4 records on average.",
+      "required_elements": [
+        "load factor is 3",
+        "about 4 records"
+      ],
+      "acceptable_variants": [
+        "around three or four records"
+      ],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Load factor n/m is the average chain length; a search costs about 1 + n/m."
+    },
+    "rehashing": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "records move when m changes",
+      "bloom_level": "apply",
+      "question": "A table using k mod m grows from m = 10 to m = 20. Where does the key 33 belong afterwards, and why?",
+      "answer_key": "Slot 13, because 33 mod 20 is 13; the slot depends on m, so every record has to be reinserted.",
+      "required_elements": [
+        "slot 13",
+        "slot depends on m"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Changing m changes h(k), which is why resizing reinserts every record."
+    }
+  },
+  "explanation": {
+    "direct_addressing": {
+      "generable": true,
+      "reason": "",
+      "concept": "direct addressing",
+      "concrete_instance": "Roll number 42 is stored in slot 42 of a 1000-slot array.",
+      "explanation": "Take roll number 42. It is stored in slot 42 of an array with 1000 slots. To find it later, you go straight to slot 42. No searching is needed. This is direct addressing: the key itself is the position in the array. It works only when every possible key fits in the array. Usernames have far too many possible values for that.",
+      "new_terms_introduced": [],
+      "word_count": 62
+    },
+    "hash_function": {
+      "generable": true,
+      "reason": "",
+      "concept": "hash function",
+      "concrete_instance": "With m = 10, key 47 goes to slot 7 because 47 mod 10 is 7.",
+      "explanation": "Take an array with 10 slots and the key 47. Divide 47 by 10. The remainder is 7. So 47 is stored in slot 7. That rule, the remainder after dividing by the table size, is a hash function. A hash function turns any key into a slot number. It must give the same slot every time for the same key. Otherwise a stored record could never be found again. It should also spread keys evenly over the slots.",
+      "new_terms_introduced": [],
+      "word_count": 82
+    },
+    "collision": {
+      "generable": true,
+      "reason": "",
+      "concept": "collisions",
+      "concrete_instance": "With 10 slots, 15 and 25 both give remainder 5.",
+      "explanation": "Use a table with 10 slots and the remainder rule. The key 15 goes to slot 5. The key 25 also goes to slot 5. Two keys wanting the same slot is a collision. Collisions cannot be avoided. There are many more possible keys than slots. So some keys must share a slot, like more pigeons than holes. Every hash table needs a rule for what to do then.",
+      "new_terms_introduced": [],
+      "word_count": 74
+    },
+    "separate_chaining": {
+      "generable": true,
+      "reason": "",
+      "concept": "separate chaining",
+      "concrete_instance": "15, 25 and 35 all sit in one list at slot 5.",
+      "explanation": "Insert 15, 25 and 35 into a table with 10 slots. All three go to slot 5. Slot 5 does not hold one record. It holds a list containing all three. To find 35, go to slot 5 and check the list one by one. This is separate chaining: each slot keeps a list of the records that landed there. Searches stay fast while the lists stay short.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    },
+    "linear_probing": {
+      "generable": true,
+      "reason": "",
+      "concept": "open addressing with linear probing",
+      "concrete_instance": "15 goes to slot 5, 25 to slot 6, 35 to slot 7.",
+      "explanation": "Insert 15 into a table with 10 slots. It goes to slot 5. Now insert 25. Slot 5 is taken, so try slot 6. Slot 6 is free, so 25 goes there. Then 35 tries 5, then 6, and lands in 7. This is linear probing: if a slot is full, move to the next one. A search follows the same steps. It stops when it finds the key or an empty slot.",
+      "new_terms_introduced": [],
+      "word_count": 78
+    },
+    "load_factor": {
+      "generable": true,
+      "reason": "",
+      "concept": "load factor",
+      "concrete_instance": "600 records in 200 slots gives a load factor of 3.",
+      "explanation": "Put 600 records into a table with 200 slots. Divide 600 by 200. The answer, 3, is the load factor. It says how full the table is. With chaining, it is the average list length. So a search looks at about 4 records. With one record per slot, the load factor must stay below 1. As it gets close to 1, searches get much slower.",
+      "new_terms_introduced": [],
+      "word_count": 71
+    },
+    "rehashing": {
+      "generable": true,
+      "reason": "",
+      "concept": "resizing and rehashing",
+      "concrete_instance": "Key 33 is in slot 3 when m = 10 and in slot 13 when m = 20.",
+      "explanation": "Key 33 sits in slot 3 of a table with 10 slots. The table fills up, so it grows to 20 slots. Now 33 divided by 20 leaves 13. So 33 belongs in slot 13, not slot 3. That is why growing a table means putting every record in again. This is rehashing. It is slow once, but it happens rarely because the table doubles each time.",
+      "new_terms_introduced": [],
+      "word_count": 73
+    }
+  },
+  "flashcard": {
+    "direct_addressing": {
+      "generable": true,
+      "reason": "",
+      "concept": "direct addressing",
+      "front": "In direct addressing, which slot holds the record with key 42?",
+      "back": "Slot 42.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "hash_function": {
+      "generable": true,
+      "reason": "",
+      "concept": "hash function",
+      "front": "With h(k) = k mod 10, which slot does 47 go to?",
+      "back": "Slot 7.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "collision": {
+      "generable": true,
+      "reason": "",
+      "concept": "collisions",
+      "front": "What is it called when two keys hash to the same slot?",
+      "back": "A collision.",
+      "expected_recall_seconds": 3,
+      "difficulty": "easy"
+    },
+    "separate_chaining": {
+      "generable": true,
+      "reason": "",
+      "concept": "separate chaining",
+      "front": "In separate chaining, what does each slot hold?",
+      "back": "A list of the records that hashed to that slot.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "linear_probing": {
+      "generable": true,
+      "reason": "",
+      "concept": "open addressing with linear probing",
+      "front": "In linear probing, which slot is tried after an occupied slot 5?",
+      "back": "Slot 6.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "load_factor": {
+      "generable": true,
+      "reason": "",
+      "concept": "load factor",
+      "front": "What is the load factor of 50 records in 100 slots?",
+      "back": "0.5",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "rehashing": {
+      "generable": true,
+      "reason": "",
+      "concept": "resizing and rehashing",
+      "front": "By roughly what factor does a hash table usually grow when it resizes?",
+      "back": "About two (it doubles).",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    }
+  }
+}

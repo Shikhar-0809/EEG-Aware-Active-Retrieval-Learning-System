@@ -1,0 +1,224 @@
+{
+  "id": "amortised",
+  "title": "Amortised Analysis",
+  "status": "Reading 3 of 3. Written to match the hashing reading in length, structure and concept count. Review before the study.",
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "1. When the worst case misleads",
+      "concepts": [
+        "worst_case_per_op"
+      ],
+      "text": "The usual way to describe a data structure is to give the worst-case cost of each operation. Sometimes this gives a picture that is far too pessimistic.\n\nConsider a stack with three operations. Push adds one item and costs 1. Pop removes one item and costs 1. Multipop(k) removes k items, or all of them if fewer than k remain, and costs one unit for each item it removes. If the stack holds n items, a single multipop can cost n. So the worst-case cost of one operation is n, and a careless argument concludes that a sequence of n operations costs up to n × n.\n\nThat conclusion is wrong. A multipop can only be expensive if many pushes came before it, and each of those pushes was cheap. Expensive operations are paid for by the cheap ones that set them up. Amortised analysis makes this precise. Instead of the worst cost of one operation, it bounds the total cost of any sequence of operations and divides by the length of the sequence. The result is the amortised cost per operation."
+    },
+    {
+      "id": "s2",
+      "heading": "2. The aggregate method",
+      "concepts": [
+        "aggregate_method"
+      ],
+      "text": "The simplest technique is the aggregate method: work out the total cost T(n) of any sequence of n operations, then the amortised cost of each one is T(n) / n.\n\nApply it to the stack, starting empty, with any mix of n pushes, pops and multipops. Every item that is ever removed, by pop or by multipop, must first have been pushed. An item can be removed at most once. So the total number of removals over the whole sequence is at most the number of pushes, which is at most n. The pushes cost at most n, and all the removals together cost at most n. The total is at most 2n.\n\nDividing by n gives an amortised cost of at most 2 per operation, which is constant. A single multipop may still cost n on its own, but it can only happen after enough pushes to pay for it.\n\nThe key move is to count the work in a different way: instead of adding up operation by operation, we counted removals per item. Each item can be pushed once and removed once, and that limit holds no matter how the operations are ordered."
+    },
+    {
+      "id": "s3",
+      "heading": "3. The growing array",
+      "concepts": [
+        "dynamic_array"
+      ],
+      "text": "A dynamic array, such as a Python list or a Java ArrayList, lets you append items without choosing a size in advance. It keeps the items in an ordinary fixed-size array called the buffer. The capacity is the size of the buffer.\n\nAn append is cheap while there is spare room: write the item into the next free slot, at cost 1. When the buffer is full, the array allocates a new buffer twice as large, copies every existing item across, and then writes the new item. That append costs the number of items copied plus 1.\n\nStart with capacity 1 and append 8 items. Resizes happen when the array holds 1, 2 and 4 items, copying 1, 2 and 4 items. The total copying is 1 + 2 + 4 = 7, and the 8 writes cost 8, so the 8 appends cost 15 in total, less than 2 per append.\n\nIn general, for n appends the copies form the series 1 + 2 + 4 + … up to below n, which adds to less than 2n. Adding the n writes, the total is less than 3n, so the amortised cost of an append is less than 3."
+    },
+    {
+      "id": "s4",
+      "heading": "4. The accounting method",
+      "concepts": [
+        "accounting_method"
+      ],
+      "text": "The accounting method assigns each operation a fixed charge, which may be more than it actually costs. The extra is stored as credit on items in the data structure, and expensive operations later spend that credit. The charges are valid if the stored credit never goes below zero, because then the total charged is always at least the total real cost.\n\nFor the growing array, charge 3 for every append. One unit pays for writing the new item. The other 2 units are left as credit on that item. Now consider a resize from capacity m to 2m. Just before it, the array is full, and the m/2 items appended since the previous resize each carry 2 credits, which is m credits in total. Copying the m items costs exactly m, so the stored credit pays for the whole copy.\n\nOne way to picture it: each new item pays once to move itself and once to move one of the older items that arrived before the last resize. Because the credit is always enough, the real total cost of n appends is at most 3n, matching the aggregate result."
+    },
+    {
+      "id": "s5",
+      "heading": "5. The potential method",
+      "concepts": [
+        "potential_method"
+      ],
+      "text": "The potential method stores the credit in the structure as a whole instead of on individual items. It defines a potential function Φ that maps each state of the data structure to a number, with Φ starting at 0 and never going below 0. The amortised cost of an operation is its actual cost plus the change in potential.\n\nFor the growing array, with n items and capacity m, use Φ = 2n − m, which is never negative once the array is at least half full. An ordinary append costs 1, and n rises by 1 while m stays the same, so Φ rises by 2. The amortised cost is 1 + 2 = 3.\n\nNow a resizing append when n = m. The actual cost is m for copying plus 1 for the write. Before it, Φ = 2m − m = m. After it, there are m + 1 items and capacity 2m, so Φ = 2(m + 1) − 2m = 2. The potential falls by m − 2, and the amortised cost is (m + 1) + (2 − m) = 3.\n\nBoth kinds of append have amortised cost 3. The drop in potential exactly cancels the large copying cost."
+    },
+    {
+      "id": "s6",
+      "heading": "6. Growth factors, and what amortised does not mean",
+      "concepts": [
+        "growth_factor",
+        "amortised_vs_average"
+      ],
+      "text": "The guarantee depends on growing the buffer by a factor, not by a fixed amount. Suppose the array instead adds 10 slots each time it fills. Then the copies cost 10, 20, 30 and so on, one resize for every 10 appends. For n appends this sum grows like n × n / 20, so the amortised cost of an append grows with n instead of staying constant. Doubling works because each copy is paid for by the appends that filled the newly added half.\n\nAmortised cost is also easy to confuse with average-case cost, and they are different. Average-case analysis assumes the inputs follow some probability distribution and describes the expected cost. Amortised analysis involves no probability at all. It is a worst-case guarantee on the total cost of every possible sequence of operations.\n\nWhat amortised analysis does not promise is that each operation is fast. A single append to a full array of a million items still copies a million items. For most programs only the total time matters, but a system with a hard deadline on every single operation, such as one handling a live sensor stream, may need a structure with a worst-case bound per operation."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "worst_case_per_op",
+      "label": "per-operation worst case versus total cost",
+      "prerequisites": []
+    },
+    {
+      "id": "aggregate_method",
+      "label": "the aggregate method",
+      "prerequisites": [
+        "worst_case_per_op"
+      ]
+    },
+    {
+      "id": "dynamic_array",
+      "label": "the doubling dynamic array",
+      "prerequisites": [
+        "aggregate_method"
+      ]
+    },
+    {
+      "id": "accounting_method",
+      "label": "the accounting method",
+      "prerequisites": [
+        "dynamic_array"
+      ]
+    },
+    {
+      "id": "potential_method",
+      "label": "the potential method",
+      "prerequisites": [
+        "accounting_method"
+      ]
+    },
+    {
+      "id": "growth_factor",
+      "label": "growing by a factor rather than a fixed amount",
+      "prerequisites": [
+        "dynamic_array"
+      ]
+    },
+    {
+      "id": "amortised_vs_average",
+      "label": "amortised versus average-case cost",
+      "prerequisites": [
+        "aggregate_method"
+      ]
+    }
+  ],
+  "quizzes": {
+    "immediate": [
+      {
+        "question": "A stack starts empty. A program pushes 30 items and then calls multipop(50). What does that multipop cost, and why not 50?",
+        "answer_key": "It costs 30, because a multipop can only remove items that were pushed before it, and only 30 were pushed.",
+        "required_elements": [
+          "costs 30",
+          "only remove items that were pushed"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = cost 30 AND the reason (only pushed items can be removed); 0.5 = one of the two."
+      },
+      {
+        "question": "Using the aggregate method, why is the total cost of n stack operations at most 2n?",
+        "answer_key": "Each item is removed at most once and must be pushed first, so removals are at most the pushes, which are at most n; pushes plus removals give at most 2n.",
+        "required_elements": [
+          "each item removed at most once",
+          "removals at most the pushes",
+          "at most 2n"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "Starting with capacity 3, a doubling array receives 25 appends. How many items are copied in total?",
+        "answer_key": "Resizes happen when the array holds 3, 6, 12 and 24 items, so 3 + 6 + 12 + 24 = 45 items are copied.",
+        "required_elements": [
+          "45"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = 45; 0.5 = right resize points (3, 6, 12, 24) with an addition slip; 0 otherwise."
+      },
+      {
+        "question": "In the accounting method with a charge of 3 per append, how much credit is stored just before an array grows from 8 to 16, and is it enough?",
+        "answer_key": "8 credits: the 4 items added since the last resize hold 2 each, exactly enough to copy the 8 items.",
+        "required_elements": [
+          "8 credits",
+          "enough to copy"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "With Φ = 2n − m, an array holds 6 items and has capacity 8. One more item is appended without a resize. What is Φ before and after, and what is the amortised cost of that append?",
+        "answer_key": "Φ is 2 × 6 − 8 = 4 before and 2 × 7 − 8 = 6 after, so it rises by 2; the actual cost is 1, so the amortised cost is 1 + 2 = 3.",
+        "required_elements": [
+          "4 before",
+          "6 after",
+          "amortised cost 3"
+        ],
+        "acceptable_variants": [],
+        "rubric": "One third each: Φ before = 4, Φ after = 6, amortised cost = 3 (actual 1 + rise 2)."
+      },
+      {
+        "question": "An array grows by 100 slots each time it fills. Is the amortised cost of an append still constant? Explain.",
+        "answer_key": "No, it does not stay constant: copies of 100, 200, 300 and so on add up to about n times n over 200, so the cost per append grows with n.",
+        "required_elements": [
+          "does not stay constant",
+          "cost grows with n"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "How does amortised cost differ from average-case cost?",
+        "answer_key": "Average-case cost assumes a probability distribution over inputs, while amortised cost uses no probability and bounds the total of every sequence.",
+        "required_elements": [
+          "average case assumes a probability distribution",
+          "amortised uses no probability",
+          "bounds every sequence"
+        ],
+        "acceptable_variants": []
+      }
+    ],
+    "retention": [
+      {
+        "question": "An operation costs 4 in 19 out of every 20 calls and 164 in the 20th. What is its amortised cost per operation?",
+        "answer_key": "(19 × 4 + 164) / 20 = 240 / 20 = 12 per operation.",
+        "required_elements": [
+          "12 per operation"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = 12; 0.5 = right method (block total / 20) with an arithmetic slip."
+      },
+      {
+        "question": "A doubling array with capacity 16 holds 16 items. After one more append, what is its capacity and how many items were copied?",
+        "answer_key": "The capacity becomes 32 and 16 items were copied.",
+        "required_elements": [
+          "capacity 32",
+          "16 items copied"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "A scheme charges 2 per append for a doubling array. Just before it grows from 8 to 16, how much credit is stored, and does the scheme work?",
+        "answer_key": "Only 4 credits are stored (1 from each of 4 appends), which is not enough to copy 8 items, so the credit would go below zero and the scheme fails.",
+        "required_elements": [
+          "4 credits",
+          "not enough"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "With potential 2n - m, what is the potential of an array holding 5 items with capacity 8, and why is that value allowed?",
+        "answer_key": "2 x 5 - 8 = 2, which is allowed because a potential must never go below zero.",
+        "required_elements": [
+          "2",
+          "never below zero"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "Why might a system with a deadline on every operation avoid structures with only amortised guarantees?",
+        "answer_key": "Amortised analysis does not promise each operation is fast; a single operation such as a resize can still be very slow.",
+        "required_elements": [
+          "does not promise each operation is fast",
+          "single operation can still be slow"
+        ],
+        "acceptable_variants": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG Active Retrieval</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app">
+
+<!-- ============ TOP BAR: session status and controls ============ -->
+<header class="topbar">
+  <span class="f"><span>Status</span><b id="tb-status" class="status" title="">idle</b></span>
+  <span class="f" id="tb-condition-f"><span>Condition</span><b id="tb-condition">-</b></span>
+  <span class="f"><span>Reading</span><b id="tb-reading">-</b></span>
+  <span class="f"><span>EEG source</span><b id="tb-source">-</b></span>
+  <span class="f"><span>Elapsed</span><b id="tb-elapsed">0:00</b></span>
+  <span class="f signal"><span>Signal</span><i class="bar"><i id="signal-bar"></i></i><b id="signal-text">-</b></span>
+  <span class="f hidden" id="state-box"><span>State</span><b id="state-name">-</b> <small id="state-feats" class="muted"></small></span>
+  <span class="spacer"></span>
+  <button id="btn-start" class="primary">Start</button>
+  <button id="btn-end" class="danger hidden">Stop</button>
+  <label title="Hide the researcher panel completely (Ctrl+Shift+L)"><input type="checkbox" id="learner-only"> Learner only</label>
+</header>
+
+<div class="workspace" id="workspace">
+  <!-- ============ LEFT: the learner view ============ -->
+  <div class="learner-wrap">
+    <main class="learner" id="learner">
+
+      <!-- setup (before a session) -->
+      <section id="view-setup" class="setup">
+        <h1>EEG-Aware Active Retrieval Learning</h1>
+        <div class="tabs">
+          <button id="tab-study" class="tab active">Study visit</button>
+          <button id="tab-demo" class="tab">Demo</button>
+          <button id="tab-validation" class="tab">Validation recording</button>
+        </div>
+        <div id="pane-study">
+          <div class="row">
+            <label>Participant ID <input id="participant" placeholder="P01" autocomplete="off"></label>
+            <label class="shrink"><span>&nbsp;</span><button id="btn-check">Show plan</button></label>
+          </div>
+          <div id="visit-plan"></div>
+        </div>
+        <div id="pane-demo" class="hidden">
+          <p class="muted">Free choice of condition and reading. Not counted in the study analysis.</p>
+          <div class="row">
+            <label>Condition <select id="condition"></select></label>
+            <label>Reading <select id="material"></select></label>
+          </div>
+        </div>
+        <div id="pane-validation" class="hidden">
+          <p class="muted">Records known-state blocks to check whether the EEG rules match the task. No interventions.
+            Use IDs V01, V02, ... (not P-codes). Analyse afterwards with <code>python -m eeg_learning.validate</code>
+            (docs/VALIDATION_PROTOCOL.md).</p>
+          <div class="row"><label>Validation ID <input id="val-participant" placeholder="V01" autocomplete="off"></label></div>
+          <label><input type="checkbox" id="val-short"> Short blocks (pilot: 2.5 min each, each saved separately; a block hit by a dropout is repeated)</label>
+        </div>
+
+        <label>EEG source <select id="source"></select></label>
+        <p id="bridge-note" class="note">Before the visit: switch the headset on, then in a terminal run
+          <code>python -m eeg_learning.bridge</code> and wait for "Headset connected". Keep that window open.</p>
+        <p id="synthetic-note" class="note hidden">SYNTHETIC files are generated test signals, not brain data.</p>
+        <div class="row">
+          <label id="opt-port">COM port <input id="port"></label>
+          <label id="opt-speed">Replay speed <select id="speed"><option selected>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+        </div>
+        <p id="api-note" class="muted"></p>
+        <p id="setup-error" class="error"></p>
+        <p class="muted">48-hour follow-up: participants open <a href="/retention">the retention quiz</a> (/retention).</p>
+      </section>
+
+      <!-- the reading session -->
+      <section id="view-session" class="hidden">
+        <div id="calibration" class="calibration hidden">
+          <h2>Calibration</h2>
+          <p id="cal-instruction" class="big"></p>
+          <p id="cal-remaining" class="muted"></p>
+          <article id="cal-passage" class="reading hidden"></article>
+        </div>
+        <div id="status-msg" class="status-msg"></div>
+        <p><button id="btn-finish" class="primary hidden">Finish reading</button></p>
+        <div id="study" class="hidden">
+          <h2 id="material-title" class="reading"></h2>
+          <article id="material-body" class="reading"></article>
+        </div>
+        <div id="validation" class="validation hidden">
+          <p class="muted" id="val-progress"></p>
+          <h2 id="val-title"></h2>
+          <div id="val-body"></div>
+        </div>
+      </section>
+
+      <!-- after the reading: TLX -> quiz -> next part / report -->
+      <section id="view-end" class="end hidden">
+        <div id="end-tlx">
+          <h2>Workload ratings (NASA-TLX)</h2>
+          <p class="muted">Rate the reading you just finished. 0 = very low, 100 = very high (Performance: 0 = perfect, 100 = failure).</p>
+          <div id="tlx-scales"></div>
+          <button id="btn-tlx" class="primary">Continue</button>
+        </div>
+        <div id="end-quiz" class="hidden">
+          <h2 id="quiz-title">Quiz</h2>
+          <p class="muted">Answer from memory in a sentence or two. Leave blank if you do not know.</p>
+          <div id="quiz-items"></div>
+          <button id="btn-quiz" class="primary">Submit answers</button>
+        </div>
+        <div id="end-next" class="hidden">
+          <h2 id="next-title">Part complete</h2>
+          <div id="next-body"></div>
+        </div>
+        <div id="end-report" class="hidden">
+          <h2>Session report</h2>
+          <div id="report"></div>
+          <button class="primary btn-home">Back to setup</button>
+        </div>
+      </section>
+    </main>
+    <div id="overlay" class="overlay hidden"><div class="card" id="iv-card" role="dialog" aria-live="polite"></div></div>
+  </div>
+
+  <!-- ============ RIGHT: researcher panel (PIN) ============ -->
+  <aside class="rpanel" id="rpanel" aria-label="Researcher panel">
+    <div class="rpanel-head"><b>Researcher panel</b> <button id="rp-collapse" title="Collapse or expand the panel">Collapse</button></div>
+    <div id="rp-lock" class="lock">
+      <p class="muted">Researcher PIN (asked once per page load, kept in memory only).</p>
+      <label>PIN <input id="rp-pin" type="password" autocomplete="off"></label>
+      <button id="rp-unlock" class="primary">Unlock</button>
+      <p id="rp-error" class="error"></p>
+    </div>
+    <div id="rp-body" class="hidden">
+      <div id="rp-live"><p class="muted">No session running.</p></div>
+      <h3>Raw signal <small id="raw-note">last 4 s, µV (live sessions only)</small></h3>
+      <canvas id="c-raw" height="90" role="img" aria-label="Raw EEG, last four seconds"></canvas>
+      <h3>Band power <small>θ blue · α green · β orange, log scale</small></h3>
+      <canvas id="c-bands" height="100" role="img" aria-label="Theta, alpha and beta power over time"></canvas>
+      <h3>TAR vs threshold <small>as classified; dashed: OVERLOAD and OPTIMAL limits</small></h3>
+      <canvas id="c-tar" height="100" role="img" aria-label="Theta/alpha ratio over time with thresholds"></canvas>
+      <h3>Attention cues <small>strip: lapse cause · eyes-closed index, blink rate ÷10, eSense ÷25</small></h3>
+      <canvas id="c-cues" height="100" role="img" aria-label="Lapse causes, eyes-closed index, blink rate and eSense over time"></canvas>
+      <div class="legend" id="cue-legend"></div>
+      <h3>State timeline <small>▼ card: E state · L lapse · B behaviour · T timer · R random</small></h3>
+      <canvas id="c-state" height="60" role="img" aria-label="Confirmed state timeline with card markers"></canvas>
+      <div class="legend" id="state-legend"></div>
+      <h3>Interventions</h3>
+      <table><thead><tr><th>Time</th><th>Card</th><th>Trigger source</th><th>Learner response</th></tr></thead>
+        <tbody id="rp-cards"><tr><td colspan="4" class="muted">None yet.</td></tr></tbody></table>
+      <h3>Dropouts and pauses</h3>
+      <p id="rp-drops" class="muted">-</p>
+      <h3>Events</h3>
+      <div id="event-log" class="events"></div>
+      <p class="muted">All sessions and reports: <a href="/monitor" target="_blank">/monitor</a> ·
+        replay a stored session: <a href="/dashboard" target="_blank">/dashboard</a></p>
+    </div>
+  </aside>
+</div>
+
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/panel.js"></script>
+</body>
+</html>

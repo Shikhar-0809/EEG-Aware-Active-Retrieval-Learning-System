@@ -1,0 +1,238 @@
+{
+  "_note": "Pre-authored fallback items, same schema as generated items. Used when the AI API is unavailable, times out, or returns generable:false.",
+  "quiz": {
+    "worst_case_per_op": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "cheap operations pay for later expensive ones",
+      "bloom_level": "analyse",
+      "question": "A stack holds 1000 items. Why can't a program run 1000 multipops that each remove 1000 items?",
+      "answer_key": "Each item can be removed only once after it is pushed, so after the first big multipop the stack is empty and later multipops remove nothing.",
+      "required_elements": [
+        "each item removed only once",
+        "stack is empty after the first"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Expensive multipops need many earlier pushes, and each pushed item can be removed only once."
+    },
+    "aggregate_method": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "aggregate method divides total cost by n",
+      "bloom_level": "apply",
+      "question": "A sequence of 50 operations costs 120 in total. What is the amortised cost per operation by the aggregate method?",
+      "answer_key": "120 divided by 50, which is 2.4 per operation.",
+      "required_elements": [
+        "2.4 per operation"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "The aggregate method takes the total cost T(n) and divides it by n."
+    },
+    "dynamic_array": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "a resize copies every item",
+      "bloom_level": "apply",
+      "question": "Why is a single append to a doubling array occasionally very slow?",
+      "answer_key": "When the buffer is full, every existing item must be copied into a new buffer twice as large.",
+      "required_elements": [
+        "buffer is full",
+        "every existing item copied"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "A full buffer forces a resize that copies all items."
+    },
+    "accounting_method": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "stored credit pays for copying",
+      "bloom_level": "analyse",
+      "question": "In the accounting method for the growing array, why is a charge of 1 per append not enough?",
+      "answer_key": "A charge of 1 only pays for the write and stores no credit, so nothing is left to pay for copying items when the array resizes.",
+      "required_elements": [
+        "only pays for the write",
+        "nothing left to pay for copying"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Credit must be saved by cheap appends to pay for the copy at a resize."
+    },
+    "potential_method": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "potential drop cancels resize cost",
+      "bloom_level": "apply",
+      "question": "An array has 8 items and capacity 8. What is Φ = 2n − m before the next append?",
+      "answer_key": "Φ = 2 × 8 − 8 = 8.",
+      "required_elements": [
+        "8"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "easy",
+      "feedback_if_missed": "Substitute n = 8 and m = 8 into 2n − m."
+    },
+    "growth_factor": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "constant growth makes appends expensive",
+      "bloom_level": "analyse",
+      "question": "Why does adding a fixed number of slots at each resize make appends slow on average over a long run?",
+      "answer_key": "Resizes happen every fixed number of appends and each copies more items, so total copying grows like n × n and the cost per append grows with n.",
+      "required_elements": [
+        "total copying grows like n × n",
+        "cost per append grows with n"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Only growing by a factor keeps the total copying proportional to n."
+    },
+    "amortised_vs_average": {
+      "generable": true,
+      "reason": "",
+      "target_idea": "amortised is a worst-case guarantee",
+      "bloom_level": "analyse",
+      "question": "Why does an amortised bound still hold when an attacker chooses the worst possible sequence of operations?",
+      "answer_key": "Amortised analysis uses no probability; it bounds the total cost of every possible sequence, including the worst one.",
+      "required_elements": [
+        "uses no probability",
+        "bounds every possible sequence"
+      ],
+      "acceptable_variants": [],
+      "difficulty": "moderate",
+      "feedback_if_missed": "Amortised cost is a worst-case guarantee over sequences, not an expected value."
+    }
+  },
+  "explanation": {
+    "worst_case_per_op": {
+      "generable": true,
+      "reason": "",
+      "concept": "per-operation worst case versus total cost",
+      "concrete_instance": "Push 5 items for 5 units, then one multipop removes all 5 for 5 units: 6 operations cost 10.",
+      "explanation": "Push 5 items onto an empty stack. Each push costs 1, so that is 5. Now one multipop removes all 5 items. It costs 5. Six operations cost 10 in total. The multipop was expensive, but only because 5 cheap pushes came first. You cannot remove items that were never pushed. So the total stays small. Looking only at the worst single operation hides this.",
+      "new_terms_introduced": [],
+      "word_count": 66
+    },
+    "aggregate_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the aggregate method",
+      "concrete_instance": "Any 10 stack operations cost at most 20, so at most 2 each.",
+      "explanation": "Take any 10 stack operations, starting empty. Each item is removed at most once. And it must be pushed before it is removed. So there are at most 10 removals. Pushes cost at most 10. Removals cost at most 10. The total is at most 20. Divide by 10 operations. That gives at most 2 each. That is the aggregate method: total cost divided by the number of operations.",
+      "new_terms_introduced": [],
+      "word_count": 72
+    },
+    "dynamic_array": {
+      "generable": true,
+      "reason": "",
+      "concept": "the doubling dynamic array",
+      "concrete_instance": "8 appends from capacity 1 copy 1, 2 and 4 items: 7 copies plus 8 writes.",
+      "explanation": "Start with room for 1 item. Append 8 items. The array fills at 1, 2 and 4 items. Each time, it gets a buffer twice as big and copies everything over. Those copies move 1, 2 and 4 items. That is 7 copies. Add the 8 writes. The total is 15, under 2 per append. Doubling keeps the copying smaller than the number of appends times 2.",
+      "new_terms_introduced": [],
+      "word_count": 71
+    },
+    "accounting_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the accounting method",
+      "concrete_instance": "Grow from capacity 4 to 8: the 2 newest items saved 2 credits each, paying for 4 copies.",
+      "explanation": "Charge 3 for every append. One unit pays for the write. The other 2 are saved on that item. Say the array grows from 4 slots to 8. The 2 items added since the last growth each saved 2. That is 4 saved units. Copying the 4 items costs exactly 4. So the savings pay for the whole copy. The savings never run out.",
+      "new_terms_introduced": [],
+      "word_count": 70
+    },
+    "potential_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the potential method",
+      "concrete_instance": "At 8 items in 8 slots, Φ = 8; after the resize to 16 slots with 9 items, Φ = 2.",
+      "explanation": "Use the number 2n minus m, where n is items and m is slots. At 8 items in 8 slots, it is 8. Append one more. The array copies 8 items and writes 1, costing 9. Now there are 9 items in 16 slots. The number becomes 2. It dropped by 6. So 9 minus 6 gives 3. Every append counts as 3 this way.",
+      "new_terms_introduced": [],
+      "word_count": 71
+    },
+    "growth_factor": {
+      "generable": true,
+      "reason": "",
+      "concept": "growing by a factor rather than a fixed amount",
+      "concrete_instance": "Adding 10 slots each time copies 10, then 20, then 30 items.",
+      "explanation": "Suppose the array adds 10 slots whenever it fills. The first growth copies 10 items. The next copies 20, then 30. A growth happens every 10 appends, and each copies more than the last. Over many appends, the copying piles up much faster than the appends. Doubling avoids this. The appends that fill the new half pay for the next copy.",
+      "new_terms_introduced": [],
+      "word_count": 66
+    },
+    "amortised_vs_average": {
+      "generable": true,
+      "reason": "",
+      "concept": "amortised versus average-case cost",
+      "concrete_instance": "Any sequence of 100 appends costs under 300, even the worst one chosen on purpose.",
+      "explanation": "Take any 100 appends to a doubling array. Even the worst order you could pick costs under 300. No luck is involved. That is an amortised bound: it holds for every sequence. An average-case bound is different. It assumes inputs arrive with some probability. It describes what is expected, not what is guaranteed. Amortised still allows one single append to be slow.",
+      "new_terms_introduced": [],
+      "word_count": 66
+    }
+  },
+  "flashcard": {
+    "worst_case_per_op": {
+      "generable": true,
+      "reason": "",
+      "concept": "per-operation worst case versus total cost",
+      "front": "How much can one multipop cost on a stack of n items?",
+      "back": "n.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "aggregate_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the aggregate method",
+      "front": "In the aggregate method, what is T(n) divided by?",
+      "back": "n, the number of operations.",
+      "expected_recall_seconds": 5,
+      "difficulty": "easy"
+    },
+    "dynamic_array": {
+      "generable": true,
+      "reason": "",
+      "concept": "the doubling dynamic array",
+      "front": "By what factor does a dynamic array usually grow when full?",
+      "back": "2 (it doubles).",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "accounting_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the accounting method",
+      "front": "How much is charged per append in the accounting method?",
+      "back": "3.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "potential_method": {
+      "generable": true,
+      "reason": "",
+      "concept": "the potential method",
+      "front": "What potential function is used for the growing array?",
+      "back": "Φ = 2n − m.",
+      "expected_recall_seconds": 6,
+      "difficulty": "easy"
+    },
+    "growth_factor": {
+      "generable": true,
+      "reason": "",
+      "concept": "growing by a factor rather than a fixed amount",
+      "front": "Should an array grow by a fixed amount or by a factor?",
+      "back": "By a factor.",
+      "expected_recall_seconds": 4,
+      "difficulty": "easy"
+    },
+    "amortised_vs_average": {
+      "generable": true,
+      "reason": "",
+      "concept": "amortised versus average-case cost",
+      "front": "Does amortised analysis use probability?",
+      "back": "No.",
+      "expected_recall_seconds": 3,
+      "difficulty": "easy"
+    }
+  }
+}

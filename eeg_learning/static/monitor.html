@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher Monitor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .mon { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+  .mon h1 { font-size: 1.3rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: .8rem 0 1.2rem; }
+  .cards div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; }
+  .cards small { color: var(--muted); display: block; }
+  .cards b { font-size: 1.15rem; }
+  .bad { color: var(--danger); } .okc { color: var(--ok); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1rem; }
+  .ev div { font-size: .82rem; border-top: 1px solid var(--line); padding: .25rem 0; }
+  td button { padding: .15rem .6rem; font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="mon">
+  <h1>Researcher monitor <span class="muted" style="font-size:.85rem">(not for participants)</span>
+    <a href="/dashboard" style="font-size:.85rem;margin-left:1rem">Signal dashboard →</a></h1>
+  <div id="live" class="muted">No active session.</div>
+  <div class="panel"><h2>Sessions</h2><div id="sessions"></div></div>
+  <div class="panel hidden" id="report-panel"><h2 id="report-title">Report</h2><div id="report"></div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const card = (label, value, cls = "") => `<div><small>${label}</small><b class="${cls}">${value ?? "-"}</b></div>`;
+const fmt = (t) => t ? new Date(t * 1000).toLocaleString() : "-";
+let lastSessions = "";
+// Researcher PIN (V3-18): asked once per tab and sent as a header on every researcher request
+async function pfetch(url) {
+  let res = await fetch(url, { headers: { "X-Researcher-PIN": sessionStorage.getItem("researcherPin") || "" } });
+  if (res.status === 403) {
+    const p = prompt("Researcher PIN");
+    if (p) { sessionStorage.setItem("researcherPin", p); res = await fetch(url, { headers: { "X-Researcher-PIN": p } }); }
+  }
+  return res;
+}
+
+async function tick() {
+  let d;
+  try { d = await (await pfetch("/api/monitor")).json(); } catch { $("live").textContent = "App not reachable."; return; }
+  const L = d.live;
+  if (!L || !L.active) { $("live").innerHTML = `<p class="muted">No active session.</p>`; }
+  else {
+    const s = L.signal, sys = L.system || {}, rate = s.samples_per_s;
+    const iv = L.intervention ? `${L.intervention.type}${L.intervention.ready ? "" : " (generating)"} · ${L.intervention.source ?? ""}` : "none";
+    $("live").innerHTML = `<div class="cards">
+      ${card("Participant / session", `${esc(L.participant)} · #${L.session_id}`)}
+      ${card("Mode / condition", `${L.mode} · ${L.condition}`)}
+      ${card("Reading / section", `${esc(L.material_id)} · ${esc(L.section)}`)}
+      ${card("System", sys.state, sys.state === "DISCONNECTED" ? "bad" : "")}
+      ${card("Cognitive state", L.cognitive_state)}
+      ${card("Samples / s (512 ideal)", rate, rate != null && rate < 450 ? "bad" : "okc")}
+      ${card("Clean epochs (last 30 s)", s.recent_acceptance == null ? "-" : Math.round(s.recent_acceptance * 100) + "%")}
+      ${card("Contact (poorSignal, 0 best)", sys.signal_quality ?? "-", sys.signal_quality > 50 ? "bad" : "")}
+      ${card("TAR · TBR · ABR", L.features ? `${L.features.tar.toFixed(2)} · ${L.features.tbr.toFixed(2)} · ${L.features.abr.toFixed(2)}` : "-")}
+      ${card("On screen", iv)}
+      ${card("Reading time left", L.reading_remaining_s == null ? "-" : `${Math.floor(L.reading_remaining_s / 60)}:${String(L.reading_remaining_s % 60).padStart(2, "0")}`)}
+    </div>
+    <div class="panel"><b>Detail:</b> ${esc(sys.detail || "")}</div>
+    <div class="panel ev"><h2>Events</h2>${(L.events || []).slice().reverse().map((e) => `<div>${new Date(e.t * 1000).toLocaleTimeString()} - ${esc(e.msg)}</div>`).join("") || "<p class='muted'>None yet.</p>"}</div>`;
+  }
+  const sj = JSON.stringify(d.sessions);
+  if (sj !== lastSessions) {
+    lastSessions = sj;
+    $("sessions").innerHTML = `<table><tr><th>#</th><th>Participant</th><th>Mode</th><th>Condition</th><th>Reading</th><th>Source</th><th>Started</th><th>Ended</th><th></th></tr>
+      ${d.sessions.map((x) => `<tr><td>${x.session_id}</td><td>${esc(x.pseudonym)}</td><td>${esc(x.notes ?? "")}</td><td>${x.condition}</td><td>${x.material_id}</td>
+      <td>${x.source}</td><td>${fmt(x.started_at)}</td><td>${fmt(x.ended_at)}</td><td><button onclick="report(${x.session_id})">Report</button></td></tr>`).join("")}</table>`;
+  }
+}
+
+async function report(id) {
+  const r = await (await pfetch(`/api/report?session_id=${id}&researcher=1`)).json();
+  if (r.error) return alert(r.error);
+  const colors = { OPTIMAL: "var(--optimal)", OVERLOAD: "var(--overload)", DISENGAGED: "var(--disengaged)", BREAK: "var(--break)", UNKNOWN: "#9aa0a6", NOT_OPTIMAL: "#7b3fa0" };
+  const st = r.stability, t = r.time_in_state_s;
+  $("report-title").textContent = `Report - session #${id} (${r.session.pseudonym}, ${r.session.condition}, ${r.session.material_id})`;
+  $("report").innerHTML = `<div class="report-grid">${Object.entries(t).map(([k, v]) => `<div>${k}<b>${Math.round(v / 6) / 10} min</b></div>`).join("")}</div>
+    <div class="timeline">${r.timeline.map((e) => `<span style="background:${e.artifact ? "var(--line)" : colors[e.state]}"></span>`).join("")}</div>
+    <div class="report-grid">
+      <div>Clean epochs<b>${st.acceptance_rate == null ? "-" : Math.round(st.acceptance_rate * 100) + "%"}</b></div>
+      <div>Transitions / min<b>${st.transitions_per_min ?? "-"}</b></div>
+      <div>Indeterminate<b>${st.indeterminate_rate == null ? "-" : Math.round(st.indeterminate_rate * 100) + "%"}</b></div>
+      <div>Median AI latency<b>${r.api_latency_ms.median ? Math.round(r.api_latency_ms.median) + " ms" : "-"}</b></div>
+      <div>Dropouts<b>${r.dropouts ? `${r.dropouts.count} (${r.dropouts.total_s} s, longest ${r.dropouts.longest_s} s)` : "-"}</b></div>
+    </div>
+    <table><tr><th>Type</th><th>Trigger</th><th>Concept</th><th>Source</th><th>Latency</th><th>Result</th></tr>
+    ${r.interventions.map((i) => `<tr><td>${i.type}</td><td>${i.trigger ?? "-"} (${i.kind})</td><td>${esc(i.concept)}</td><td>${i.source}</td>
+      <td>${i.latency_ms ? Math.round(i.latency_ms) + " ms" : "-"}</td><td>${i.result}</td></tr>`).join("") || "<tr><td colspan=6>None</td></tr>"}</table>
+    <p><b>Weak concepts:</b> ${r.weak_concepts.map((w) => esc(w.label)).join(", ") || "none"}</p>`;
+  $("report-panel").classList.remove("hidden");
+  $("report-panel").scrollIntoView({ behavior: "smooth" });
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

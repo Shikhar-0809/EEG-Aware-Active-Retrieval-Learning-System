@@ -1,0 +1,8 @@
+amplitude_quartile,p2p_uv_range,epochs,overload_candidate_pct
+Q1 (smallest),18-34,102,25.5
+Q2,34-50,102,29.4
+Q3,50-72,101,23.8
+Q4 (largest),72-168,102,21.6
+"Spearman(p2p whole epoch, TAR) [old figure]",,407,0.26
+"Spearman(p2p kept segments, TAR)",,407,0.46
+"Spearman(p2p kept segments, TAR as classified)",,407,-0.15

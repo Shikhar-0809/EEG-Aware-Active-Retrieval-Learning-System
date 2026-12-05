@@ -1,0 +1,8 @@
+set,recording,role,seconds,epochs_with_slope,max_abs_slope_sd_per_min,flagged_pct,rising_flags,falling_flags
+holdout,eyes_closed2.csv,baseline_closed,130,4,0.4,0.0,0,0
+holdout,eyes_open2.csv,baseline_open,134,6,1.38,0.0,0,0
+holdout,reading_task2.csv,task,108,0,,0.0,0,0
+holdout,retrieval_task2.csv,task,144,10,0.72,0.0,0,0
+holdout,cognitive_tasks/easy_learning/easy_learning_1.csv,task,294,86,0.58,0.0,0,0
+holdout,cognitive_tasks/difficult_learning/difficult_learning_1.csv,task,180,29,0.47,0.0,0,0
+holdout,cognitive_tasks/disengagement/disengagement_1.csv,task,148,13,0.76,0.0,0,0

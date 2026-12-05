@@ -1,0 +1,3 @@
+# For running the tests with coverage:  python -m coverage run -m unittest discover tests && python -m coverage report
+-r requirements.txt
+coverage==7.18.0

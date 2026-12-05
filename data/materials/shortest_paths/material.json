@@ -1,0 +1,226 @@
+{
+  "id": "shortest_paths",
+  "title": "Shortest Paths in Weighted Graphs",
+  "status": "Reading 2 of 3. Written to match the hashing reading in length, structure and concept count. Review before the study.",
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "1. Weighted graphs",
+      "concepts": [
+        "weighted_graph"
+      ],
+      "text": "A graph is a set of vertices joined by edges. In many real problems the edges are not all equal. A road between two towns has a length, a network link has a delay, and a flight has a price. We model this by giving every edge a number called its weight. A graph with such numbers is a weighted graph.\n\nIn a directed weighted graph, an edge from A to B with weight 4 means we can travel from A to B at a cost of 4. The edge may not exist in the other direction, or it may have a different weight.\n\nThe length of a path is the sum of the weights of its edges, not the number of edges. Suppose the edges are A→B with weight 4, A→C with weight 1, C→B with weight 2, B→D with weight 1 and C→D with weight 5. The path A→C→B→D uses three edges and has length 1 + 2 + 1 = 4. The path A→B→D uses only two edges but has length 4 + 1 = 5. The shortest path problem asks: from a starting vertex, called the source, what is the minimum total weight needed to reach every other vertex?"
+    },
+    {
+      "id": "s2",
+      "heading": "2. Why breadth-first search is not enough",
+      "concepts": [
+        "bfs_limits"
+      ],
+      "text": "Breadth-first search, or BFS, explores a graph in layers. It first visits every vertex one edge away from the source, then every vertex two edges away, and so on. Because of this, BFS finds the path with the fewest edges to each vertex.\n\nWhen every edge has the same weight, fewest edges and smallest total weight are the same thing, so BFS solves the shortest path problem. With unequal weights they are no longer the same. In the example graph, BFS reaches D in two edges, either through A→B→D with length 5 or through A→C→D with length 6. It never prefers A→C→B→D, because that path has three edges, even though its length of 4 is the smallest.\n\nThe lesson is that counting edges ignores the information the weights carry. A long route made of many cheap edges can beat a short route made of a few expensive ones. A correct algorithm must compare total weights, and it must be willing to replace a distance it has already found when a cheaper route turns up later."
+    },
+    {
+      "id": "s3",
+      "heading": "3. Relaxation",
+      "concepts": [
+        "relaxation"
+      ],
+      "text": "Every common shortest path algorithm is built from one small step called relaxation. The algorithm keeps a table dist, where dist[v] is the length of the shortest path to v found so far. At the start, dist[source] is 0 and every other entry is infinity, meaning no path is known yet.\n\nTo relax an edge from u to v with weight w, we ask whether going through u gives a better route to v than the best one known. If dist[u] + w is smaller than dist[v], we set dist[v] to dist[u] + w and record u as the previous vertex on v's path. Otherwise nothing changes.\n\nFor example, suppose dist[C] is 1 and dist[B] is 4. Relaxing the edge C→B with weight 2 gives 1 + 2 = 3, which is smaller than 4, so dist[B] becomes 3 and B's previous vertex becomes C. Relaxing the same edge again changes nothing, because 3 is not smaller than 3.\n\nRelaxation never makes a distance larger, and every value in dist is always the length of a real path. Algorithms differ only in which edges they relax and in what order."
+    },
+    {
+      "id": "s4",
+      "heading": "4. Dijkstra's algorithm",
+      "concepts": [
+        "dijkstra"
+      ],
+      "text": "Dijkstra's algorithm decides the order of relaxations in a careful way. It keeps a set of unfinished vertices. At each step it picks the unfinished vertex with the smallest dist value, marks it as finished, and relaxes every edge leaving it. It repeats until every reachable vertex is finished.\n\nRun it on the example graph from A. At the start dist[A] is 0 and the rest are infinity. A is the smallest, so A is finished, and relaxing its edges gives dist[B] = 4 and dist[C] = 1. Next, C has the smallest value, 1, so C is finished. Relaxing C→B gives 1 + 2 = 3, which beats 4, and relaxing C→D gives 6. Next, B is smallest at 3, so B is finished, and relaxing B→D gives 3 + 1 = 4, which beats 6. Finally D is finished with dist[D] = 4. The recorded previous vertices give the path A→C→B→D.\n\nIn practice the unfinished vertices are kept in a priority queue, so the smallest can be found quickly. With a binary heap the running time is about (V + E) log V for V vertices and E edges."
+    },
+    {
+      "id": "s5",
+      "heading": "5. Why finishing a vertex is safe, and when it is not",
+      "concepts": [
+        "finalization_invariant",
+        "negative_edges"
+      ],
+      "text": "Dijkstra's algorithm never revisits a finished vertex. This is safe because of one fact: when a vertex u is chosen as the smallest unfinished vertex, dist[u] is already the true shortest distance. Any other route to u would have to leave the finished set through some unfinished vertex x, and dist[x] is at least dist[u] because u was the smallest. Adding more edges to that route can only add weight, so it cannot end up shorter than dist[u].\n\nThe argument depends on the words \"can only add\". It is true only when every edge weight is zero or positive. If some edge has a negative weight, a longer route can become cheaper after it has been ruled out.\n\nConsider edges A→B with weight 2, A→C with weight 3 and C→B with weight −2. Starting from A, Dijkstra sets dist[B] = 2 and dist[C] = 3, then finishes B because 2 is the smallest. But the route A→C→B costs 3 − 2 = 1, which is cheaper. By the time C is finished, B is already closed, so the algorithm reports 2 for B, which is wrong. Dijkstra's algorithm must not be used when any edge weight is negative."
+    },
+    {
+      "id": "s6",
+      "heading": "6. Bellman-Ford",
+      "concepts": [
+        "bellman_ford"
+      ],
+      "text": "The Bellman-Ford algorithm handles negative weights by giving up the clever ordering. It simply relaxes every edge in the graph, and repeats this whole round V − 1 times, where V is the number of vertices.\n\nThe reason V − 1 rounds are enough is that a shortest path never needs to visit a vertex twice, so it has at most V − 1 edges. After the first round, every shortest path that uses one edge is correct. After the second round, every shortest path that uses two edges is correct, because its last edge was relaxed after its first part was already right. After V − 1 rounds, every shortest path is correct. In the three-vertex example with the negative edge, V − 1 = 2 rounds are enough to give dist[B] = 1.\n\nThis costs about V × E steps, which is much slower than Dijkstra on large graphs. In return, Bellman-Ford can detect trouble. If a cycle has a total weight below zero, going around it again always lowers the cost, so no shortest path exists. Bellman-Ford finds this with one extra round: if any distance still improves in round V, the graph contains a negative cycle."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "weighted_graph",
+      "label": "weighted graphs and path length",
+      "prerequisites": []
+    },
+    {
+      "id": "bfs_limits",
+      "label": "why breadth-first search fails with weights",
+      "prerequisites": [
+        "weighted_graph"
+      ]
+    },
+    {
+      "id": "relaxation",
+      "label": "edge relaxation",
+      "prerequisites": [
+        "weighted_graph"
+      ]
+    },
+    {
+      "id": "dijkstra",
+      "label": "Dijkstra's algorithm",
+      "prerequisites": [
+        "relaxation"
+      ]
+    },
+    {
+      "id": "finalization_invariant",
+      "label": "why Dijkstra can finish a vertex",
+      "prerequisites": [
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "negative_edges",
+      "label": "negative edge weights",
+      "prerequisites": [
+        "finalization_invariant"
+      ]
+    },
+    {
+      "id": "bellman_ford",
+      "label": "the Bellman-Ford algorithm",
+      "prerequisites": [
+        "relaxation",
+        "negative_edges"
+      ]
+    }
+  ],
+  "quizzes": {
+    "immediate": [
+      {
+        "question": "Edges: S->A weight 4, A->T weight 4, S->T weight 9. What is the shortest distance from S to T, and along which path?",
+        "answer_key": "8, along S->A->T, because 4 + 4 = 8 is less than the direct edge of 9.",
+        "required_elements": [
+          "8",
+          "S A T"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "Edges: S→X weight 7, S→Y weight 2, Y→Z weight 2, Z→X weight 2. Which path to X does breadth-first search find, with what length, and what is the true shortest path and its length?",
+        "answer_key": "BFS finds the one-edge path S→X with length 7, but the true shortest path is S→Y→Z→X with length 2 + 2 + 2 = 6.",
+        "required_elements": [
+          "S X 7",
+          "S Y Z X 6"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = BFS gives S→X (7) AND the shortest is S→Y→Z→X (6); 0.5 = one of the two."
+      },
+      {
+        "question": "dist[P] is 7, dist[Q] is 12 and edge P->Q has weight 3. What happens when that edge is relaxed?",
+        "answer_key": "7 + 3 = 10 is smaller than 12, so dist[Q] becomes 10 and Q's previous vertex becomes P.",
+        "required_elements": [
+          "dist Q becomes 10",
+          "previous vertex P"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "The unfinished vertices have dist D = 9, E = 4 and F = 6, and no edge is negative. Which vertex does Dijkstra finish next, and can its distance still improve?",
+        "answer_key": "E is finished next, and its distance cannot improve later, because any other route would pass through D or F, which already cost more.",
+        "required_elements": [
+          "E",
+          "cannot improve"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "All edge weights are non-negative. Dijkstra has just finished P with dist[P] = 5, and the unfinished vertices are Q with dist 9 and R with dist 7. Could a route through Q or R later lower dist[P]? Explain with the numbers.",
+        "answer_key": "No: any such route already costs at least 7 when it reaches R (or 9 at Q), and edges can only add weight, so it can never get below 5.",
+        "required_elements": [
+          "at least 7",
+          "edges only add weight"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = No, because the route already costs at least 7 AND non-negative edges only add weight; 0.5 = 'No' with one of the two reasons."
+      },
+      {
+        "question": "With edges A→B 2, A→C 3 and C→B −2, what does Dijkstra report for B, and what is the true distance?",
+        "answer_key": "Dijkstra reports 2 because it finishes B first, but the true distance is 1 through A→C→B.",
+        "required_elements": [
+          "reports 2",
+          "true distance is 1"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "Bellman-Ford runs on a graph with 7 vertices. How many rounds of relaxing every edge does it need, and how many extra rounds to check for a negative cycle?",
+        "answer_key": "6 rounds, because a shortest path has at most V - 1 = 6 edges, plus 1 extra round to check for a negative cycle.",
+        "required_elements": [
+          "6 rounds",
+          "1 extra round"
+        ],
+        "acceptable_variants": []
+      }
+    ],
+    "retention": [
+      {
+        "question": "Route 1 from S to T has 4 edges, each of weight 2. Route 2 has 2 edges, of weights 5 and 4. Which route is shorter, and what are the two lengths?",
+        "answer_key": "Route 1 is shorter: its length is 4 × 2 = 8, while route 2 has length 5 + 4 = 9.",
+        "required_elements": [
+          "route 1 shorter",
+          "8",
+          "9"
+        ],
+        "acceptable_variants": [],
+        "rubric": "One third each: route 1 is shorter, length 8, length 9."
+      },
+      {
+        "question": "After relaxing every edge that leaves a vertex, can any dist value have increased? Explain.",
+        "answer_key": "No: relaxation only ever lowers a distance or leaves it unchanged.",
+        "required_elements": [
+          "only lowers or leaves unchanged"
+        ],
+        "acceptable_variants": []
+      },
+      {
+        "question": "A graph has 500 vertices, and Dijkstra keeps the unfinished ones in a plain unsorted list. In the first round, how many vertices must it check to find the smallest dist, and which data structure avoids this scan?",
+        "answer_key": "It must check all 500 unfinished vertices; a priority queue (binary heap) gives the smallest dist quickly instead.",
+        "required_elements": [
+          "500",
+          "priority queue"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = all 500 AND a priority queue / binary heap; 0.5 = one of the two."
+      },
+      {
+        "question": "A delivery map has edges S→P 5, S→Q 8 and a discount edge Q→P −4, with no negative cycle. Which shortest-path algorithm should be used, and what is the true shortest distance from S to P?",
+        "answer_key": "Bellman-Ford, because Dijkstra must not be used with a negative edge; the true distance to P is 4, along S→Q→P (8 − 4).",
+        "required_elements": [
+          "Bellman-Ford",
+          "P 4"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = Bellman-Ford AND distance 4 via S→Q→P; 0.5 = one of the two."
+      },
+      {
+        "question": "A graph has 5 vertices. In Bellman-Ford, a 5th round still lowers dist[R], and the graph contains the cycle R→S→R with edge weights 6 and −10. What is the total weight of that cycle, and what does the extra improvement show?",
+        "answer_key": "The cycle's total weight is 6 − 10 = −4, so it is a negative cycle: going round it keeps lowering the cost and no shortest path to R exists.",
+        "required_elements": [
+          "total weight −4",
+          "negative cycle"
+        ],
+        "acceptable_variants": [],
+        "rubric": "1 = total weight −4 AND a negative cycle (no shortest path exists); 0.5 = one of the two."
+      }
+    ]
+  }
+}
